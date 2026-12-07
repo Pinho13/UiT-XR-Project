@@ -97861,7 +97861,8 @@ MonoBehaviour:
   m_LungeShake: 0.05
   m_IdleSway: 0.015
   m_ScareAudio: {fileID: 481873831}
-  m_ScareClip: {fileID: 8300000, guid: adde361721a9b4e4e9d2e1671b77c8ba, type: 3}
+  m_ScareClip: {fileID: 8300000, guid: 7f8ec09d83e8c60419d1b6698d9708a4, type: 3}
+  m_ScareClipStartTime: 0.5
   m_RoomLight: {fileID: 991462792}
   m_ScareLightIntensity: 4
 --- !u!1 &1489942721
