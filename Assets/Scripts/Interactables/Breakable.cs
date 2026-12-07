@@ -105,6 +105,7 @@ namespace UiTEscapeRoom.Interactables
             if (m_BreakClip != null)
                 AudioSource.PlayClipAtPoint(m_BreakClip, hitPoint);
 
+            Game.GameManager.TryAddScore(25, "Smashed!");
             gameObject.SetActive(false);
         }
 

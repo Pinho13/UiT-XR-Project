@@ -213,6 +213,7 @@ namespace UiTEscapeRoom.Interactables
             m_Figure.position = m_FigureEnd.position;
             m_Figure.localScale = m_FigureEndScale;
             m_FigureSettled = true;
+            Game.GameManager.TryAddScore(25, "Survived Warius Mang");
         }
 
         void Update()

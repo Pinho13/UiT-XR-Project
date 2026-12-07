@@ -105,6 +105,7 @@ namespace UiTEscapeRoom.Interactables
             {
                 Play(m_PlaceClip);
                 UpdateLabel();
+                Game.GameManager.TryAddScore(50, $"{piece.pieceName} placed");
             }
         }
 
@@ -132,6 +133,7 @@ namespace UiTEscapeRoom.Interactables
 
             Play(m_AssembleClip);
             UpdateLabel();
+            Game.GameManager.TryAddScore(150, "Hammer assembled");
         }
 
         void UpdateLabel()

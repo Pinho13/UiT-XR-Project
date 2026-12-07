@@ -40,6 +40,7 @@ namespace UiTEscapeRoom.Interactables
         bool m_StartOn;
 
         bool m_IsOn;
+        bool m_HasBeenOn;
 
         public bool isOn => m_IsOn;
 
@@ -76,6 +77,12 @@ namespace UiTEscapeRoom.Interactables
             {
                 SetPower(true);
                 PlaySound(m_PowerOnClip);
+
+                if (!m_HasBeenOn)
+                {
+                    m_HasBeenOn = true;
+                    Game.GameManager.TryAddScore(10, "Computer on");
+                }
             }
         }
 
