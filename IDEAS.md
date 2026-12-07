@@ -29,4 +29,4 @@
 ### Room 3 — The University Entrance
 
 - **Challenge:** Find the combination of objects that lets the player leave.
-- **Solution:** Search the area for the objects.
+- **Solution:** Search the area for the objects that can make a hammer to break out of the university.
