@@ -67,6 +67,9 @@ namespace UiTEscapeRoom.Interactables
         [SerializeField]
         AudioClip m_ScareClip;
 
+        [SerializeField, Tooltip("Seconds to skip at the start of the scare clip, to cut silence before the sound.")]
+        float m_ScareClipStartTime;
+
         [SerializeField, Tooltip("Light inside the room that flares and flickers during the scare (optional).")]
         Light m_RoomLight;
 
@@ -172,7 +175,11 @@ namespace UiTEscapeRoom.Interactables
             m_Figure.gameObject.SetActive(true);
 
             if (m_ScareAudio != null && m_ScareClip != null)
-                m_ScareAudio.PlayOneShot(m_ScareClip);
+            {
+                m_ScareAudio.clip = m_ScareClip;
+                m_ScareAudio.time = Mathf.Clamp(m_ScareClipStartTime, 0f, Mathf.Max(0f, m_ScareClip.length - 0.01f));
+                m_ScareAudio.Play();
+            }
 
             if (m_RoomLight != null)
                 m_RoomLight.intensity = m_ScareLightIntensity;
