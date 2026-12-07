@@ -76,6 +76,9 @@ namespace UiTEscapeRoom.Interactables
         [SerializeField]
         float m_ScareLightIntensity = 4f;
 
+        [SerializeField, Tooltip("Objects that hide the room's inside (e.g. a black screen behind the gap). Turned off as soon as the door is first opened.")]
+        GameObject[] m_HideOnScare;
+
         bool m_IsOpen;
         bool m_HasScared;
         bool m_FigureSettled;
@@ -125,6 +128,7 @@ namespace UiTEscapeRoom.Interactables
             if (!m_HasScared)
             {
                 m_HasScared = true;
+                HideCovers();
                 SwingTo(m_OpenAngle, true);
                 StartCoroutine(JumpscareRoutine());
             }
@@ -135,6 +139,18 @@ namespace UiTEscapeRoom.Interactables
             else
             {
                 SwingTo(m_OpenAngle, true);
+            }
+        }
+
+        void HideCovers()
+        {
+            if (m_HideOnScare == null)
+                return;
+
+            foreach (var cover in m_HideOnScare)
+            {
+                if (cover != null)
+                    cover.SetActive(false);
             }
         }
 
