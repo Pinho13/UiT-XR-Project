@@ -134,6 +134,11 @@ namespace UiTEscapeRoom.Intro
 
         IEnumerator IntroRoutine()
         {
+            // This starts inside the select event, while the interaction manager is still updating the
+            // interactor that grabbed the headset. Wait a frame before cancelling the selection and
+            // deactivating the controllers, or XRI keeps processing objects that no longer exist.
+            yield return null;
+
             // Release the headset from the player's hand and take control away from them.
             if (m_Interactable != null)
             {
