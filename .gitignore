@@ -69,3 +69,6 @@ Thumbs.db
 /[Aa]ssets/ObjectiveEnvironment_Assets.meta
 /[Aa]ssets/GabrielAguiarProductions/
 /[Aa]ssets/GabrielAguiarProductions.meta
+
+# Python
+__pycache__/

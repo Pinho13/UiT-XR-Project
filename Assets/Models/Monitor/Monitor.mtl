@@ -1,0 +1,25 @@
+# Monitor materials (generated)
+
+newmtl M_Monitor_Body
+Ka 0.000 0.000 0.000
+Kd 0.106 0.129 0.161
+Ks 0.180 0.180 0.180
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl M_Monitor_Base
+Ka 0.000 0.000 0.000
+Kd 0.165 0.196 0.235
+Ks 0.150 0.150 0.150
+Ns 30.0
+d 1.0
+illum 2
+
+newmtl M_Monitor_Screen
+Ka 0.000 0.000 0.000
+Kd 0.043 0.059 0.078
+Ks 0.600 0.600 0.600
+Ns 200.0
+d 1.0
+illum 2

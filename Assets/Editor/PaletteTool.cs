@@ -17,9 +17,9 @@ namespace UiTEscapeRoom.EditorTools
 
         struct Swatch
         {
-            public string Hex; public float Smoothness; public float Metallic; public float Emission;
-            public Swatch(string hex, float smoothness, float metallic = 0f, float emission = 0f)
-            { Hex = hex; Smoothness = smoothness; Metallic = metallic; Emission = emission; }
+            public string Hex; public float Smoothness; public float Metallic; public float Emission; public float Alpha;
+            public Swatch(string hex, float smoothness, float metallic = 0f, float emission = 0f, float alpha = 1f)
+            { Hex = hex; Smoothness = smoothness; Metallic = metallic; Emission = emission; Alpha = alpha; }
         }
 
         // Palette materials (DESIGN.md section 2). Matte unless it is real metal or glass.
@@ -32,9 +32,11 @@ namespace UiTEscapeRoom.EditorTools
             { "M_Dark",         new Swatch("#1B2129", 0.3f) },
             { "M_Metal",        new Swatch("#5B6470", 0.4f, 0.7f) },
             { "M_Wood",         new Swatch("#7A5A40", 0.25f) },
+            { "M_Wood_Dark",    new Swatch("#5E4532", 0.25f) },
             { "M_Fabric",       new Swatch("#4B5563", 0.1f) },
             { "M_Plant",        new Swatch("#2F4A3A", 0.2f) },
             { "M_Glass_Dark",   new Swatch("#0F141A", 0.9f) },
+            { "M_Glass_Pane",   new Swatch("#6F8FBF", 0.9f, 0f, 0f, 0.35f) },
             { "M_Accent_Amber", new Swatch("#FFB347", 0.4f, 0f, 0.25f) },
             { "M_Danger",       new Swatch("#D33A2C", 0.3f) },
         };
@@ -134,6 +136,19 @@ namespace UiTEscapeRoom.EditorTools
             return swaps;
         }
 
+        static void SetTransparent(Material mat, bool transparent)
+        {
+            mat.SetFloat("_Surface", transparent ? 1f : 0f);
+            mat.SetFloat("_Blend", 0f);
+            mat.SetFloat("_SrcBlend", (float)(transparent ? UnityEngine.Rendering.BlendMode.SrcAlpha : UnityEngine.Rendering.BlendMode.One));
+            mat.SetFloat("_DstBlend", (float)(transparent ? UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha : UnityEngine.Rendering.BlendMode.Zero));
+            mat.SetFloat("_ZWrite", transparent ? 0f : 1f);
+            mat.SetOverrideTag("RenderType", transparent ? "Transparent" : "Opaque");
+            mat.renderQueue = transparent ? (int)UnityEngine.Rendering.RenderQueue.Transparent : -1;
+            if (transparent) mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            else mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        }
+
         public static Dictionary<string, Material> EnsurePalette()
         {
             if (!AssetDatabase.IsValidFolder(Folder))
@@ -151,7 +166,9 @@ namespace UiTEscapeRoom.EditorTools
                     AssetDatabase.CreateAsset(mat, path);
                 }
                 ColorUtility.TryParseHtmlString(kv.Value.Hex, out var colour);
+                colour.a = kv.Value.Alpha;
                 mat.SetColor("_BaseColor", colour);
+                SetTransparent(mat, kv.Value.Alpha < 1f);
                 mat.SetFloat("_Smoothness", kv.Value.Smoothness);
                 mat.SetFloat("_Metallic", kv.Value.Metallic);
                 if (kv.Value.Emission > 0f)
