@@ -61,3 +61,11 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Raw Asset Store packs (too large for GitHub). The pieces the game uses are copied into Assets/ThirdParty.
+/[Aa]ssets/Furniture Mega Pack/
+/[Aa]ssets/Furniture Mega Pack.meta
+/[Aa]ssets/ObjectiveEnvironment_Assets/
+/[Aa]ssets/ObjectiveEnvironment_Assets.meta
+/[Aa]ssets/GabrielAguiarProductions/
+/[Aa]ssets/GabrielAguiarProductions.meta
