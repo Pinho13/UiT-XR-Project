@@ -1,0 +1,189 @@
+# Visual Design — UiT Escape Room
+
+This is the art direction for the game. Anything new that goes into a scene (models, materials, lights, text, effects) should follow it, and anything already in the game that breaks it should be brought in line using the checklist at the end.
+
+## 1. The style in one line
+
+**Stylised low-poly, flat colour, lit for horror.**
+
+Simple shapes and plain matte colours. The mood comes from darkness, fog and a few pools of warm light, not from detailed textures. Think *Firewatch* or *Superliminal*, but at night with the lights off.
+
+### Why this style
+
+| Reason | Explanation |
+|---|---|
+| It fits what we have | The map is built from simple shapes. In this style they look deliberate instead of unfinished. The PolyOne hands already match it. |
+| Horror comes from light | Darkness, fog and contrast scare people; texture detail doesn't. |
+| VR performance | Plain materials and baked light are cheap, which keeps the frame rate high and motion sickness low. |
+| It's achievable | Photorealism needs every object to be high quality, and one cheap asset ruins the illusion. A consistent simple style is easier to hit with a small team. |
+
+### Pillars
+
+1. **Readable in the dark.** The player should always be able to tell walls, floor, doors and interactables apart, even with only the flashlight on.
+2. **Warm means "touch this".** Interactive things are warm (amber); the building is cold (blue-grey). The player learns this without being told.
+3. **Less, but deliberate.** Every prop, light and effect is placed for a reason. Empty dark space is part of the design.
+4. **One world.** Everything looks like it was made by the same hand: same shapes, same palette, same materials.
+
+## 2. Colour palette
+
+Use these colours for everything. A new colour needs a reason.
+
+### Building (cold)
+
+| Name | Hex | Use |
+|---|---|---|
+| Wall Light | `#B8C2CC` | Main wall colour (classroom, hallway) |
+| Wall Mid | `#8A96A3` | Lower walls, columns, doors |
+| Floor | `#3A4450` | Linoleum and stone floors |
+| Ceiling | `#9AA4AE` | Ceiling tiles, slightly darker than walls so they don't glow |
+| Dark | `#1B2129` | Furniture metal, frames, skirting, monitor bodies |
+| Void | `#090B0F` | Fog and camera background (matches the current fog colour) |
+
+### Materials with warmth
+
+| Name | Hex | Use |
+|---|---|---|
+| Wood | `#7A5A40` | Desks, tables, benches, doors in the entrance |
+| Fabric | `#4B5563` | Chairs, sofas, curtains (muted, never saturated) |
+| Skin | PolyOne hand texture | Player hands only |
+
+### Accents (light and meaning)
+
+| Name | Hex | Meaning |
+|---|---|---|
+| Amber | `#FFB347` | Interactable or important. Hover highlights, keypad backlight, clue glow. |
+| Warm Light | `#FFC98A` | Light from lamps, the flashlight, the start room. About 3200 K. |
+| Moonlight | `#6F8FBF` | Cold light through windows. About 7500 K. |
+| Screen | `#8FD8FF` | Monitor glow and terminal text. |
+| Danger | `#D33A2C` | Jumpscare, error states, alarm. Use rarely, so it stays alarming. |
+| Exit | `#3DDC84` | Exit signs only. |
+
+### Colour rules
+
+- No pure white (`#FFFFFF`) or pure black (`#000000`) on surfaces: pure white blooms in VR and pure black kills depth. Use Wall Light and Dark instead.
+- Saturated colour is reserved for accents. Building surfaces stay desaturated.
+- About 70 % of any view should be in the dark half of the palette.
+
+## 3. Materials
+
+- **Shader:** `Universal Render Pipeline/Lit` for everything solid, `Universal Render Pipeline/Particles/Unlit` for effects.
+- **Surface:** matte. Smoothness 0.1–0.3. Metallic 0, except real metal (0.6–0.8, smoothness 0.4).
+- **Textures:**
+  - Flat base colour is the default.
+  - At most a very faint grain or noise texture for large surfaces (normal strength ≤ 0.3, no visible pattern).
+  - **No photo or scanned textures** (no ambientCG or Poly Haven photo materials, no photogrammetry).
+- **Emission:** only for real light sources (lamps, screens, signs) and amber interactable hints. Emissive materials do not contribute to baked GI unless they are meant to light a room.
+- **Naming:** `M_<Area>_<Name>`, e.g. `M_Wall_Light`, `M_Accent_Amber`. Shared palette materials live in `Assets/Materials/Palette/`.
+- **Reuse:** a scene should use a small set of shared palette materials, not one material per object.
+
+## 4. Shapes and models
+
+- **Low-poly with bevels.** Simple forms with a small chamfer on visible edges, so they catch light. No perfectly sharp cubes for objects the player gets close to.
+- **Chunky proportions.** Slightly thicker than real life: door frames, desk tops, handles. This reads better in VR.
+- **Trims make rooms.** Skirting boards, door frames, window frames and ceiling edges in Dark turn boxes into rooms. Add them before adding props.
+- **Budget (guide):** small props < 1,000 triangles, furniture < 3,000, hero objects (headset, flashlight, hammer) < 6,000.
+- **Store assets** must be recoloured to the palette and simplified if needed. If an asset can't be made to match, don't use it.
+- **Self-made models** follow the same rules. The Python headset in `Tools/VRHeadset` is the reference for a hero object.
+
+## 5. Lighting
+
+Lighting carries the mood. Get it right before adding detail.
+
+- **Baked first.** All scenery lights are baked. Realtime is allowed only for the flashlight and short effect flashes (sparks). At most two realtime lights visible at once.
+- **Pools of warm in a cold dark.** Each room has a cold base (moonlight, ambient) and one to three warm pools that guide the player.
+- **Fog:** exponential, colour Void, density 0.02–0.04. It hides the end of corridors and gives depth.
+- **Ambient:** trilight, low. Sky `#1E2633`, equator `#141A22`, ground `#0B0F14`. Raise it only in the start room.
+- **Windows:** dark glass with faint Moonlight, never bright panels. At night, a window is a source of cold light, not a lamp.
+- **Flashlight:** Warm Light colour, spot angle about 50°, range about 20 m, soft shadows. It's the player's main tool; the level should be playable with it alone.
+- **Post-processing (already set up in `Night_Volume`):**
+  - Neutral tonemapping, subtle bloom (threshold 1), light film grain.
+  - No vignette, depth of field, motion blur, chromatic aberration or lens distortion (they cause discomfort in VR).
+
+## 6. Room moods
+
+| Room | Mood | Base light | Warm pools | Signature detail |
+|---|---|---|---|---|
+| Start room | Safe, calm, the "before" | Warm, brighter than anywhere else | Desk lamp on the headset | The headset under the lamp |
+| Classroom | Cold, quiet, abandoned | Moonlight through windows | Monitors (Screen), keypad (Amber) | Rows of dark screens that come alive one by one |
+| Hallway | Uneasy, something is wrong | Almost dark | Working wall lamps | Broken lamps, one sparking; red glow at the office |
+| Entrance | Big, exposed, the way out | Dark atrium, cold glass roof | Assembly table, exit area | Green exit sign, rain outside the door |
+
+The start room is deliberately the only warm room, so leaving it feels like losing safety.
+
+## 7. Interactables
+
+- **Warm material or accent.** Every interactable has a warm element: an Amber trim, a warm wood or a small emissive detail. Scenery never does.
+- **Hover feedback:** a soft Amber highlight (XRI affordance colour) plus a short haptic pulse. Same look on every interactable.
+- **Poke buttons:** Dark body with an Amber label, pressed state slightly brighter.
+- **Grabbables:** sized and shaped to look holdable. A grab point should be obvious (handle, grip, edge).
+- **Clues** (monitor digits, the whiteboard hint) use Screen or Amber so they stand out from the cold room.
+
+## 8. UI and text
+
+- **Diegetic first.** Information lives in the world: whiteboards, monitors, signs, the keypad screen. Floating UI is the exception.
+- **Font:** Inter only (already in the project). Use `Inter-Regular SDF NoBackfaceCulling` for world-space text. Don't use LiberationSans or Arial.
+- **Text colours:**
+  - Off-white `#E8E6E1` on dark backgrounds.
+  - Dark `#1B2129` on light backgrounds (whiteboard).
+  - Screen `#8FD8FF` on monitors.
+  - Danger red only for errors.
+- **Readable in VR:** at least 2.5 cm cap height per metre of viewing distance. Short lines (under about 40 characters). High contrast.
+- **Styles by surface:**
+  - Whiteboard: dark marker colour, left-aligned, a slight rotation so it looks handwritten.
+  - Monitors: terminal look, monospaced feel, Screen colour.
+  - Signs: Inter caps, Dark on Wall Light, or engraved.
+- **HUD messages** (score, hints) are small, off-white, fade in and out, and sit low in the view, never centred over the scene.
+- **No template tooltips** in the game (the XRI "Grab / Turn / Move" callouts are for development only).
+
+## 9. Effects and audio
+
+- **Effects are rare and meaningful.** Rain at the exit, one sparking lamp, dust in the flashlight beam. No ambient particles everywhere.
+- Effect materials use the palette (sparks in Warm Light, rain in Moonlight). Additive effects stay small so they don't bloom out.
+- **Audio supports the light.** Every light event with a source (spark, flicker, monitor power-on) has a sound at that spot. Ambient sound is low, and silence is allowed.
+
+## 10. Do and don't
+
+| Do | Don't |
+|---|---|
+| Plain matte palette colours | Photo or scanned textures |
+| A few warm pools in darkness | Evenly lit rooms |
+| Trims and frames on every room | Bare boxes with props on top |
+| Recolour store assets to the palette | Drop in assets as they come |
+| Diegetic text in Inter | Floating red debug-style text |
+| Amber for things you can use | Amber on random decoration |
+| Dark windows with cold light | Bright emissive window panels |
+| Empty dark space on purpose | Filling every corner with props |
+
+## 11. Bringing the current game in line
+
+What exists today and what to change, roughly in order of impact.
+
+### High impact
+- [ ] **Windows:** make `M_Emissive_WindowLit` dark glass with faint Moonlight instead of bright amber panels (entrance and hallway).
+- [ ] **Wall and floor materials:** replace the photo textures on `Assets/Materials/Map/M_Wall_*`, `M_Floor_*`, `M_Ceiling_Tile`, `M_Concrete`, `M_Stone_Cobble` and `M_Wood_Beech` with flat palette colours (optionally a faint grain).
+- [ ] **Whiteboard hint:** replace the floating red text with dark marker-style text on the board.
+- [ ] **XRI callouts:** disable the Affordance Callouts (Grab, Turn, Move, and so on) on the rig in gameplay scenes.
+- [ ] **Re-bake** all scenes after material changes.
+
+### Medium impact
+- [ ] **Furniture:** recolour `Lounge_Sofa`, `Coffee_Table`, `Storage_Cabinet` and `Drawer_Unit` to Fabric, Wood and Dark (the cabinet is currently too white).
+- [ ] **Floor colours:** map the mixed floors (`M_Floor_Green`, `M_Floor_Blue`, `M_Floor_Beige`, and the rest) onto one Floor tone per area.
+- [ ] **Trims:** add skirting boards and door and window frames in the classroom and hallway.
+- [ ] **Interactables:** give the keypad, monitors' power buttons and hammer pieces an Amber accent; set the XRI hover affordance to Amber.
+- [ ] **Fonts:** switch any LiberationSans text (HUD, end screen, keypad display) to Inter.
+
+### Low impact / polish
+- [ ] The leaf strip outside the entrance uses a photo texture: replace it with a flat dark ground colour, or keep it only if it reads as flat at night.
+- [ ] Dust particles in the flashlight beam.
+- [ ] A flicker on one or two hallway lamps.
+- [ ] The CC0 props (school chair, wet floor sign, clock, and so on) look realistic: recolour or simplify them to match.
+
+## 12. Technical notes
+
+- **Target:** PC VR at a steady 90 fps.
+- **Lighting setup:**
+  - Baked GI with probes.
+  - `Tools/Visuals/Prepare Scene For Bake (UVs + Static)` before every bake.
+  - Lighting settings in `Assets/Settings/Lighting/`.
+- **Textures:** 1K maximum for props, 2K maximum for large shared surfaces.
+- **Store packs:** the raw packs are gitignored because of GitHub's file size limit. Copy only what's used into `Assets/ThirdParty/` and credit it in `Assets/ThirdParty/CREDITS.md`.
