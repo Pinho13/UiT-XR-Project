@@ -263,7 +263,9 @@ namespace UiTEscapeRoom.Intro
                 var n = bone.name;
                 if (n.Contains("Thumb") || n.Contains("Tip") || n.Contains("Metacarpal"))
                     continue;
-                if (n.Contains("Proximal") || n.Contains("Intermediate") || n.Contains("Distal"))
+                // XR Hands naming (IndexProximal...) or PolyOne naming (J_Left_HandIndex1..3).
+                var polyOneFinger = n.StartsWith("J_") && n.Length > 0 && char.IsDigit(n[n.Length - 1]);
+                if (polyOneFinger || n.Contains("Proximal") || n.Contains("Intermediate") || n.Contains("Distal"))
                 {
                     m_FingerBones.Add(bone);
                     m_FingerRest.Add(bone.localRotation);
@@ -297,8 +299,19 @@ namespace UiTEscapeRoom.Intro
             foreach (var provider in m_PlayerRig.GetComponentsInChildren<LocomotionProvider>(true))
                 provider.enabled = false;
 
-            // Hide the player's own hands/controllers so only the cutscene hands are seen.
+            // Hide the player's own hands/controllers (with their tooltips, rays and the flashlight)
+            // so only the cutscene hands are seen. The scene changes afterwards, so nothing is restored.
             var cameraRoot = m_PlayerCamera.transform;
+            var trackedRoot = cameraRoot.parent;
+            if (trackedRoot != null)
+            {
+                foreach (Transform tracked in trackedRoot)
+                {
+                    if (tracked != cameraRoot)
+                        tracked.gameObject.SetActive(false);
+                }
+            }
+
             foreach (var r in m_PlayerRig.GetComponentsInChildren<Renderer>())
             {
                 if (r.transform.IsChildOf(cameraRoot) || !r.enabled)
