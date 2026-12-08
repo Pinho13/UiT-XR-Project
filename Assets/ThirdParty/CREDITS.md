@@ -34,3 +34,14 @@ Model metallic maps ("_MetallicSmoothnessAO.png") were repacked by us from the s
 | PottedPlant | Potted Plant 04 | https://polyhaven.com/a/potted_plant_04 | James Ray Cock | CC0 | Small desk / windowsill plant |
 | SecurityCamera | Security Camera 02 | https://polyhaven.com/a/security_camera_02 | Garrison Gager, Yann Kervran | CC0 | Wall-mounted camera (atrium, hallway) |
 | TrashBag | Trash Bag | https://polyhaven.com/a/trashbag | Benny Weimer | CC0 | Left-behind trash (cafeteria, hallway) |
+
+## Unity Asset Store packs
+
+Only the pieces the game uses are kept in this repo. The full packs are gitignored: re-import them from the Asset Store to get the rest.
+
+| Pack | Publisher | Licence | Copied to | Used for |
+|---|---|---|---|---|
+| Free Pack - VR Hands | PolyOne Studio | Standard Unity Asset Store EULA | Assets/PolyOne (kept whole, small) | Player hands on both controllers |
+| Furniture Mega Pack - Free | dlgames | Standard Unity Asset Store EULA | Assets/ThirdParty/FurnitureMegaPack | Lounge sofa and coffee table (atrium), storage cabinet (classroom), drawer unit (office) |
+| Free Quick Effects Vol 1 | Gabriel Aguiar Prod | Standard Unity Asset Store EULA | Assets/ThirdParty/Effects | Rain outside the entrance, sparks from a broken hallway lamp (URP particle materials rebuilt) |
+| Realistic Terrain Textures FREE | Objective Environment | Standard Unity Asset Store EULA | Assets/ThirdParty/Textures/Ground (downsized to 2K) | Fallen leaves verge outside the entrance |
