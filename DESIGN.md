@@ -45,6 +45,7 @@ Use these colours for everything. A new colour needs a reason.
 |---|---|---|
 | Wood | `#7A5A40` | Desks, tables, benches, doors in the entrance |
 | Fabric | `#4B5563` | Chairs, sofas, curtains (muted, never saturated) |
+| Plant | `#2F4A3A` | Plants and the Christmas tree (muted, never bright green) |
 | Skin | PolyOne hand texture | Player hands only |
 
 ### Accents (light and meaning)
@@ -75,6 +76,7 @@ Use these colours for everything. A new colour needs a reason.
 - **Emission:** only for real light sources (lamps, screens, signs) and amber interactable hints. Emissive materials do not contribute to baked GI unless they are meant to light a room.
 - **Naming:** `M_<Area>_<Name>`, e.g. `M_Wall_Light`, `M_Accent_Amber`. Shared palette materials live in `Assets/Materials/Palette/`.
 - **Reuse:** a scene should use a small set of shared palette materials, not one material per object.
+- **Palette tool:** `Tools/Visuals/Create Palette Materials` builds the shared materials in `Assets/Materials/Palette/` from the table in `Assets/Editor/PaletteTool.cs`. `Tools/Visuals/Apply Palette To Build Scenes And Prefabs` swaps old materials for palette ones by name. When a new asset brings its own material, add a line to the remap table and run it again.
 
 ## 4. Shapes and models
 
