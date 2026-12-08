@@ -203,6 +203,15 @@ namespace UiTEscapeRoom.EditorTools
                         mesh.name = key;
                         AssetDatabase.CreateAsset(mesh, path);
                     }
+                    else if (mesh.bounds.size != BuiltinMesh(kind).bounds.size)
+                    {
+                        // Built from the wrong source mesh: rebuild in place so references and GUID stay.
+                        var rebuilt = BuildMesh(BuiltinMesh(kind), kind, scale);
+                        rebuilt.name = key;
+                        EditorUtility.CopySerialized(rebuilt, mesh);
+                        EditorUtility.SetDirty(mesh);
+                        Object.DestroyImmediate(rebuilt);
+                    }
                     cache[key] = mesh;
                 }
 
@@ -251,7 +260,9 @@ namespace UiTEscapeRoom.EditorTools
         {
             if (s_Builtins.TryGetValue(kind, out var m) && m != null)
                 return m;
-            m = Resources.GetBuiltinResource<Mesh>(kind + ".fbx");
+            // "Cylinder.fbx" and "Sphere.fbx" are legacy meshes twice the size of the real primitives:
+            // GameObject.CreatePrimitive uses the "New-" ones.
+            m = Resources.GetBuiltinResource<Mesh>(kind == "Cube" ? "Cube.fbx" : "New-" + kind + ".fbx");
             s_Builtins[kind] = m;
             return m;
         }
