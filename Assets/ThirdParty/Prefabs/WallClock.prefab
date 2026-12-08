@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_ReceiveGI
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: -8062866644551221672, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 035fc747941b7b240a250b2beacc9f36, type: 2}
     - target: {fileID: -7496295330053789025, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 85
@@ -114,6 +118,10 @@ PrefabInstance:
       propertyPath: m_ReceiveGI
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: -1542844008844031777, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 035fc747941b7b240a250b2beacc9f36, type: 2}
     - target: {fileID: 428905429692906078, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 85
@@ -130,6 +138,10 @@ PrefabInstance:
       propertyPath: m_ReceiveGI
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2402821756139955542, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 035fc747941b7b240a250b2beacc9f36, type: 2}
     - target: {fileID: 2709061045530825520, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 85
@@ -142,6 +154,14 @@ PrefabInstance:
       propertyPath: m_ReceiveGI
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8030263320015430457, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 035fc747941b7b240a250b2beacc9f36, type: 2}
+    - target: {fileID: 8030263320015430457, guid: c1eab83fea0779746a601b0b7bb82d0c, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20662540632ce1541a03fba802830062, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

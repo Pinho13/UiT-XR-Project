@@ -102,6 +102,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d99ba073b06f05448bb88ec78225320b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d89864df8d9c1c4794a462fb55aad84, type: 2}
     - target: {fileID: 919132149155446097, guid: d99ba073b06f05448bb88ec78225320b, type: 3}
       propertyPath: m_Name
       value: WetFloorSign_Model
