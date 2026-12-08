@@ -53,6 +53,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &4172164514152511045
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 842867535525410470}
+  m_Layer: 0
+  m_Name: Grip Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &842867535525410470
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172164514152511045}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4620285568247003866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5599639129330863325
 GameObject:
   m_ObjectHideFlags: 0
@@ -65,6 +96,7 @@ GameObject:
   - component: {fileID: 6538684433454362487}
   - component: {fileID: 9092605439794193996}
   - component: {fileID: 2573056740468429231}
+  - component: {fileID: 8035792158565408155}
   m_Layer: 0
   m_Name: HammerPiece_Head
   m_TagString: Untagged
@@ -87,6 +119,7 @@ Transform:
   m_Children:
   - {fileID: 3631219388150204353}
   - {fileID: 7967982550956094065}
+  - {fileID: 842867535525410470}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &6538684433454362487
@@ -190,9 +223,9 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  m_AttachTransform: {fileID: 0}
+  m_AttachTransform: {fileID: 842867535525410470}
   m_SecondaryAttachTransform: {fileID: 0}
-  m_UseDynamicAttach: 1
+  m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
   m_MatchAttachRotation: 1
   m_SnapToColliderVolume: 1
@@ -259,6 +292,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Interactables.HammerPiece
   m_PieceName: Head
+--- !u!114 &8035792158565408155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5599639129330863325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 842e21019f919f14dac4212eb863c850, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Interactables.GripPose
+  m_GripPoint: {fileID: 842867535525410470}
+  m_Thumb: 0.65
+  m_Index: 0.7
+  m_Others: 0.72
+  m_IndexOnTrigger: 0
+  m_IndexPressed: 0.9
 --- !u!1001 &7573168449229346202
 PrefabInstance:
   m_ObjectHideFlags: 0

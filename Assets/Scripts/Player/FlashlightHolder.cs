@@ -45,7 +45,21 @@ namespace UiTEscapeRoom.Player
             foreach (var col in m_Flashlight.GetComponentsInChildren<Collider>(true))
                 col.enabled = false;
 
-            m_Flashlight.transform.SetParent(m_HoldPoint, false);
+            // The flashlight points along the hold point, with its grip centred on it.
+            var flashlightTransform = m_Flashlight.transform;
+            flashlightTransform.SetParent(m_HoldPoint, false);
+            flashlightTransform.localRotation = Quaternion.identity;
+            flashlightTransform.localPosition = Vector3.zero;
+            var gripPose = m_Flashlight.GetComponent<GripPose>();
+            if (gripPose != null)
+            {
+                flashlightTransform.localPosition = -flashlightTransform.InverseTransformPoint(gripPose.gripPoint.position);
+
+                // Wrap this hand around it.
+                var hand = GetComponentInChildren<HandPoseDriver>();
+                if (hand != null)
+                    hand.carriedPose = gripPose;
+            }
         }
 
         void OnEnable()

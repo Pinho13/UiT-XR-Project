@@ -55,6 +55,37 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &477557312475370615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6767535203044711137}
+  m_Layer: 0
+  m_Name: Grip Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6767535203044711137
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477557312475370615}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.025}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7785995028594428561}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2641964398945536302
 GameObject:
   m_ObjectHideFlags: 0
@@ -68,6 +99,7 @@ GameObject:
   - component: {fileID: 920249738007933385}
   - component: {fileID: 2593364222317533718}
   - component: {fileID: 4251746218521757624}
+  - component: {fileID: 6205771848933571191}
   m_Layer: 0
   m_Name: Flashlight
   m_TagString: Untagged
@@ -94,8 +126,8 @@ Transform:
   - {fileID: 333940171911095714}
   - {fileID: 6742601354054598650}
   - {fileID: 3466207465239013351}
-  - {fileID: 3145902421005680988}
   - {fileID: 2089938971666780456}
+  - {fileID: 6767535203044711137}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &805941029068248746
@@ -296,7 +328,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  m_AttachTransform: {fileID: 3145902421005680988}
+  m_AttachTransform: {fileID: 6767535203044711137}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
@@ -371,6 +403,24 @@ MonoBehaviour:
   m_LensOnMaterial: {fileID: 2100000, guid: 146e15cb5f397a145becde850d52f53a, type: 2}
   m_LensOffMaterial: {fileID: 2100000, guid: 3abd96d32fcd75e44a2218634f6bb208, type: 2}
   m_StartOn: 0
+--- !u!114 &6205771848933571191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2641964398945536302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 842e21019f919f14dac4212eb863c850, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Interactables.GripPose
+  m_GripPoint: {fileID: 6767535203044711137}
+  m_Thumb: 0.8
+  m_Index: 0.72
+  m_Others: 0.88
+  m_IndexOnTrigger: 1
+  m_IndexPressed: 0.95
 --- !u!1 &3382171682680720239
 GameObject:
   m_ObjectHideFlags: 0
@@ -468,37 +518,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &4945854322858573025
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3145902421005680988}
-  m_Layer: 0
-  m_Name: Attach Point
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3145902421005680988
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4945854322858573025}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.03}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7785995028594428561}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5851375593301659734
 GameObject:
   m_ObjectHideFlags: 0
