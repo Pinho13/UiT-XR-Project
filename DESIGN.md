@@ -46,7 +46,8 @@ Use these colours for everything. A new colour needs a reason.
 | Wood | `#7A5A40` | Desks, tables, benches, doors in the entrance |
 | Fabric | `#4B5563` | Chairs, sofas, curtains (muted, never saturated) |
 | Plant | `#2F4A3A` | Plants and the Christmas tree (muted, never bright green) |
-| Skin | PolyOne hand texture | Player hands only |
+| Skin | PolyOne hand texture on `UiT/Stylized Skin` (`M_Player_Skin`) | Player hands only |
+| Sleeve | `#4A5463`, same shader (`M_Player_Sleeve`) | Player arms only |
 
 ### Accents (light and meaning)
 
@@ -118,6 +119,12 @@ The start room is deliberately the only warm room, so leaving it feels like losi
 - **Hover feedback:** a soft Amber highlight (XRI affordance colour) plus a short haptic pulse. Same look on every interactable.
 - **Poke buttons:** Amber cap with a Dark label on a Dark base, hover light amber and pressed warm white (theme `Assets/Settings/Affordance/InteractionColor_Amber.asset`).
 - **Grabbables:** sized and shaped to look holdable. A grab point should be obvious (handle, grip, edge).
+- **Grips:** every grabbable the player holds has a `GripPose` and a "Grip Point" child at the centre of its handle (Z along the handle toward the thumb, Y the way the knuckles face). The grip point is also the grab attach transform. The hand moves onto it and closes to the pose's finger curls, so the same grip works for both hands. Tune the curls until the fingertips just touch the handle.
+
+### Player hands and arms
+- The hands use `UiT/Stylized Skin` (`Assets/Shaders/StylizedSkin.shader`): wrapped diffuse with a warm tint, a soft rim and a faint highlight, so they read as rounded in the dark without looking glossy.
+- `PlayerArms` draws dark sleeved arms from estimated shoulders (below and behind the head, turning lazily with it) to the wrists. A short cuff stays in line with the hand so the wrist always disappears into the sleeve, and the arm stretches rather than coming apart if the hand reaches too far.
+- The flashlight sits about 20 degrees up from the controller's aim, so the wrist doesn't have to bend as far to wrap it.
 - **Clues** (monitor digits, the whiteboard hint) use Screen or Amber so they stand out from the cold room.
 
 ## 8. UI and text
