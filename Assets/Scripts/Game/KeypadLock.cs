@@ -18,10 +18,10 @@ namespace UiTEscapeRoom.Game
         TMP_Text m_Display;
 
         [SerializeField]
-        Color m_NormalColor = new Color(0.4f, 1f, 0.5f);
+        Color m_NormalColor = new Color(1f, 0.702f, 0.278f);
 
         [SerializeField]
-        Color m_ErrorColor = new Color(1f, 0.25f, 0.2f);
+        Color m_ErrorColor = new Color(0.827f, 0.227f, 0.173f);
 
         [SerializeField, Tooltip("Spatial audio source on the keypad.")]
         AudioSource m_AudioSource;
