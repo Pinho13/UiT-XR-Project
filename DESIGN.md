@@ -209,7 +209,7 @@ What exists today and what to change, roughly in order of impact.
 - [x] Fade in from black at the start and a short blink on each teleport.
 - [x] The exit is boarded up: a hastily laid brick wall closes in the revolving door, with planks nailed across it on two posts. A faint green glow through a couple of missing bricks shows the way out. Built by `UiT/Build Exit Barricade` (`Assets/Editor/BarricadeTool.cs`); run it again after changing the tool.
   - **Planks** (`BreakablePlank`) splinter and wobble on each hit and snap at the hit point after two, the halves swinging from their nails.
-  - **The wall** (`BrickWall`) cracks bricks and knocks out a hole where it's hit; bricks with nothing under them drop out whole. Once a fifth of the doorway is gone the middle caves in. The exit opens when every plank is snapped and the wall is through.
+  - **The wall** (`BrickWall`) cracks bricks and knocks out a hole where it's hit; bricks with nothing under them drop out whole. Once a quarter of the doorway is gone the middle caves in (about 12–15 hits). The exit opens when every plank is snapped and the wall is through.
 - [ ] Props that are still basic blocks (desks, chairs, cafeteria tables, revolving door) could get bevelled low-poly models.
 
 ### Interactable models

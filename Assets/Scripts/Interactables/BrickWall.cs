@@ -64,7 +64,7 @@ namespace UiTEscapeRoom.Interactables
         Rect m_Passage = new Rect(-0.55f, 0f, 1.1f, 2.05f);
 
         [SerializeField, Range(0.05f, 1f), Tooltip("Share of passage bricks to knock out before the rest caves in.")]
-        float m_CollapseAt = 0.2f;
+        float m_CollapseAt = 0.25f;
 
         [SerializeField, Tooltip("Loose and missing bricks at the start, around this local point (hints where to hit).")]
         Vector2 m_LooseSpot = new Vector2(0.1f, 1.3f);
@@ -169,7 +169,7 @@ namespace UiTEscapeRoom.Interactables
                         x0 = x,
                         x1 = x1,
                         keyed = m_KeyedEnds && (x <= -half + 0.001f || x1 >= half - 0.001f),
-                        health = rnd.NextDouble() < 0.2 ? 2 : 1,
+                        health = rnd.NextDouble() < 0.4 ? 2 : 1,
                     };
                     var len = (x1 - x) - m_Mortar;
                     var depthJitter = R(rnd, -0.004f, 0.004f);
@@ -399,7 +399,7 @@ namespace UiTEscapeRoom.Interactables
             }
 
             var local = transform.InverseTransformPoint(hit.point);
-            var radius = Mathf.Lerp(0.1f, 0.22f, hit.strength);
+            var radius = Mathf.Lerp(0.09f, 0.19f, hit.strength);
             var damage = hit.strong ? 1 : 0;
 
             // The brick struck directly, then the others around it.
@@ -433,7 +433,7 @@ namespace UiTEscapeRoom.Interactables
 
                     var hurt = brick == struck
                         ? damage + (hit.strength > 0.75f ? 1 : 0)
-                        : (Random.value < 0.35f + falloff * hit.strength * 1.5f ? damage : 0);
+                        : (Random.value < 0.2f + falloff * hit.strength * 1.2f ? damage : 0);
                     if (hurt <= 0)
                     {
                         if (brick == struck && !brick.cracked)
@@ -461,7 +461,7 @@ namespace UiTEscapeRoom.Interactables
             var normal = hit.normal;
             ImpactEffects.Hit(Surface.Brick, hit.point, normal, hit.strength, broken.Count > 0);
             // Mortar dust trickles out of the joints above the hit.
-            ImpactEffects.DustTrickle(Surface.Brick, hit.point + transform.up * 0.12f + normal * 0.02f, broken.Count > 0 ? 6 : 2);
+            ImpactEffects.DustTrickle(Surface.Brick, hit.point + transform.up * 0.12f + normal * 0.02f, broken.Count > 0 ? 12 : 5);
             CameraShake.Add(broken.Count > 0 ? 0.28f : 0.14f);
 
             if (broken.Count > 0 || crackedAny)
