@@ -1225,6 +1225,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2218496723442559054, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       insertIndex: -1
       addedObject: {fileID: 448070677226893057}
+    - targetCorrespondingSourceObject: {fileID: 2218496723442559054, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1235278317020655595}
     - targetCorrespondingSourceObject: {fileID: 657184242161839409, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4057227642797027977}
@@ -1461,3 +1464,17 @@ MonoBehaviour:
   m_CuffOverlap: 0.012
   m_CuffLength: 0.07
   m_FollowHand: 0.4
+--- !u!114 &1235278317020655595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8806329115733545877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19f4974cb3b29146857335ec89b700e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Player.SettingsApplier
+  m_CameraOffset: {fileID: 0}
+  m_SeatedLift: 0.45

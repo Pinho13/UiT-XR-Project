@@ -38,7 +38,7 @@ namespace UiTEscapeRoom.Effects
         /// </summary>
         public static void Add(float amount)
         {
-            if (s_Instance != null && s_Instance.m_Shake)
+            if (s_Instance != null && s_Instance.m_Shake && Game.GameSettings.cameraShake)
                 s_Instance.m_Trauma = Mathf.Clamp01(s_Instance.m_Trauma + amount);
         }
 

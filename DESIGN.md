@@ -113,6 +113,22 @@ Lighting carries the mood. Get it right before adding detail.
 
 The start room is deliberately the only warm room, so leaving it feels like losing safety.
 
+### Start room
+- **A UiT study room at 23:57.** Classroom look (palette walls, ceiling grid, skirting, door frame), a window onto the polar night with a radiator under it, a desk lamp over the headset, books and a coffee mug. The clock ticks toward midnight but stops just short of it.
+- **Before you start:** a checklist board on the front wall teaches each control once: press the light switch, turn on the flashlight, read the practice note, walk or turn. Steps tick off with a soft chime. When all are done (or after two minutes) the headset gets the Amber outline.
+- **Settings panel** on the left wall, one poke button per option: turning (smooth or in steps), finding hints, camera shake, and seated or standing (seated raises the view 0.45 m). Choices are saved (`GameSettings`) and applied in every scene by `SettingsApplier` on the rig.
+- **Lights out:** as the headset goes on, the lights flicker and die, the hum and wind stop, the clock jumps to twelve and the power-down sound plays before the fade.
+- Quiet sound: a vent hum and wind at the window (`Assets/Audio/StartRoom`).
+- Built by `UiT/Build Start Room` (`Assets/Editor/StartRoomTool.cs`). The push button is a copy of the keypad key (`Assets/Prefabs/Interactables/PushButton.prefab`).
+
+### Ending
+- **Outside:** past the revolving door is a snowy UiT campus under the polar night: snow falling, a warm lamp post, a "UiT - Campus Narvik" sign and the northern lights (`UiT/Aurora`) over the mountains. The escape counts a few steps past the canopy, so the player really walks out.
+- **Last scare:** the lights in the sky brighten and music swells, then a door slams behind the player and Hans stands at the door for a moment, pale and flickering, on one leg and a crutch. His boot lies on the step.
+- **Wake up:** the view fades to white and the player wakes at the desk in the start room at 07:00. There's a note from Ida ("Found you asleep at the desk AGAIN..."), a results sheet to pick up (time, score, story notes and Narvik facts found, whether hints were on, and a title such as "Night owl"), and the board says good morning.
+- **Leaderboard:** the five fastest escapes on this machine, on the back wall of the start room, with the latest one marked.
+- **Next player:** put the headset on again to replay, or press **New player** to reset the room to the night for the next person. **Quit** closes the game.
+- Built by `UiT/Build Ending` (`Assets/Editor/EndingTool.cs`), which edits and saves both Map and StartRoom. Run it after `Build Start Room`.
+
 ## 7. Interactables
 
 - **Warm material or accent.** Every interactable has a warm element: an Amber trim, a warm wood or a small emissive detail. Scenery never does.

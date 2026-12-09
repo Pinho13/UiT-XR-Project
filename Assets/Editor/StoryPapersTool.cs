@@ -170,6 +170,21 @@ namespace UiTEscapeRoom.EditorTools
             Debug.Log($"Placed {k_Notes.Length} story papers.");
         }
 
+        /// <summary>
+        /// Places one handwritten notebook note (used by other rooms' tools). The story papers' materials must
+        /// exist, i.e. Build Story Papers has been run once.
+        /// </summary>
+        public static GameObject PlaceNote(Transform parent, string name, string title, string body, Vector3 above, float yaw)
+        {
+            var note = new Note { name = name, style = Style.Handwritten, title = title, body = body, position = above, yaw = yaw };
+            var notebook = AssetDatabase.LoadAssetAtPath<Material>($"{k_MaterialFolder}/M_Sheet_Notebook.mat");
+            var paper = MakePaper(parent, name, k_Notebook, notebook, FindHintsTool.OutlineMaterial(), AssetDatabase.LoadAssetAtPath<AudioClip>(k_RustlePath));
+            Write(paper.transform, note, k_Notebook, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(k_SansFont),
+                AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(k_TypeFont), AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(k_HandFont));
+            Place(paper.transform, above, yaw);
+            return paper;
+        }
+
         static GameObject MakePaper(Transform parent, string name, Vector2 size, Material material, Material outline, AudioClip rustle)
         {
             const float thickness = 0.002f;
@@ -339,7 +354,7 @@ namespace UiTEscapeRoom.EditorTools
                 y = hit.point.y;
             foreach (var renderer in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
             {
-                if (renderer.transform.IsChildOf(paper.root) || renderer.GetComponent<TMP_Text>() != null)
+                if (renderer.transform.IsChildOf(paper) || renderer.GetComponent<TMP_Text>() != null || renderer.name == "Find Outline")
                     continue;
                 var b = renderer.bounds;
                 if (b.max.y < above.y && b.max.y > y && b.size.y < 2f
