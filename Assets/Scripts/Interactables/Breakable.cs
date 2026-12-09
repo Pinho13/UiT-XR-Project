@@ -8,7 +8,7 @@ namespace UiTEscapeRoom.Interactables
     /// that fall with physics and can each be grabbed and thrown.
     /// Works best on box-shaped objects (planks, glass panes, crates, wall panels).
     /// </summary>
-    public class Breakable : MonoBehaviour
+    public class Breakable : MonoBehaviour, IHammerTarget
     {
         [SerializeField, Tooltip("Strong hammer hits needed before it breaks.")]
         int m_HitsToBreak = 1;
@@ -40,6 +40,21 @@ namespace UiTEscapeRoom.Interactables
         int m_Hits;
 
         public bool isBroken { get; private set; }
+
+        public void OnHammerHit(HammerHit hit)
+        {
+            if (isBroken)
+                return;
+            if (hit.strong)
+            {
+                Hit(hit.point, hit.velocity);
+                Effects.CameraShake.Add(isBroken ? 0.3f : 0.15f);
+            }
+            else
+            {
+                Effects.ImpactEffects.Hit(Effects.Surface.Hard, hit.point, hit.normal, hit.strength * 0.6f);
+            }
+        }
 
         /// <summary>
         /// Registers a strong hammer hit: breaks the object once enough hits have landed.

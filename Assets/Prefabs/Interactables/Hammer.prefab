@@ -68,7 +68,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Interactables.Hammer
   m_BreakSpeed: 1.5
+  m_MinSpeed: 0.5
+  m_MaxSpeed: 5
   m_HitCooldown: 0.2
+  m_HeadRadius: 0.045
+  m_HitLayers:
+    serializedVersion: 2
+    m_Bits: 4294967003
   m_AudioSource: {fileID: 555277364874306076}
   m_ThudClip: {fileID: 8300000, guid: b582cc8ad962dc7428800ca5efd2be9e, type: 3}
 --- !u!82 &555277364874306076
