@@ -83,6 +83,28 @@ namespace UiTEscapeRoom.Intro
         [SerializeField, Tooltip("Played as the headset goes on.")]
         AudioClip m_PowerOnClip;
 
+        [Header("Lights out")]
+        [SerializeField, Tooltip("Room lights that flicker and die as the headset goes on: it's midnight.")]
+        Light[] m_RoomLights;
+
+        [SerializeField, Tooltip("Glowing lamp fittings that go dark with the lights.")]
+        Renderer[] m_LightGlows;
+
+        [SerializeField, Tooltip("Room sounds (hum, wind) that stop when the power goes.")]
+        AudioSource[] m_Ambience;
+
+        [SerializeField]
+        WallClock m_Clock;
+
+        [SerializeField, Tooltip("Played when the power goes.")]
+        AudioClip m_PowerDownClip;
+
+        [SerializeField, Tooltip("Seconds into the lift when the lights start to flicker.")]
+        float m_LightsOutDelay = 0.2f;
+
+        [SerializeField, Tooltip("How long the lights flicker before they die.")]
+        float m_FlickerDuration = 0.6f;
+
         bool m_Started;
         readonly List<Renderer> m_HiddenRenderers = new List<Renderer>();
         readonly List<Transform> m_FingerBones = new List<Transform>();
@@ -148,6 +170,9 @@ namespace UiTEscapeRoom.Intro
             }
 
             DisablePlayerControl();
+            var hint = m_Headset != null ? m_Headset.GetComponentInParent<Interactables.Findable>() : null;
+            if (hint != null)
+                hint.Finish();
 
             var head = m_PlayerCamera.transform;
             var startPos = m_Headset.position;
@@ -180,6 +205,7 @@ namespace UiTEscapeRoom.Intro
             // 3. Lift the headset up to the face, turning it to face the player, then fade out.
             var faded = false;
             Play(m_PowerOnClip);
+            StartCoroutine(LightsOut());
             for (var t = 0f; t < m_LiftDuration; t += Time.deltaTime)
             {
                 var k = Mathf.SmoothStep(0f, 1f, t / m_LiftDuration);
@@ -219,6 +245,59 @@ namespace UiTEscapeRoom.Intro
 
             if (!string.IsNullOrEmpty(m_NextScene))
                 SceneManager.LoadSceneAsync(m_NextScene);
+        }
+
+        // Midnight: the lights stutter and die, the hum stops, and the clock reaches twelve.
+        IEnumerator LightsOut()
+        {
+            yield return new WaitForSeconds(m_LightsOutDelay);
+            var intensities = new float[m_RoomLights != null ? m_RoomLights.Length : 0];
+            for (var i = 0; i < intensities.Length; i++)
+                intensities[i] = m_RoomLights[i] != null ? m_RoomLights[i].intensity : 0f;
+
+            for (var t = 0f; t < m_FlickerDuration;)
+            {
+                var on = Random.value < 0.45f;
+                var level = on ? Random.Range(0.3f, 1f) : 0f;
+                for (var i = 0; i < intensities.Length; i++)
+                    if (m_RoomLights[i] != null)
+                        m_RoomLights[i].intensity = intensities[i] * level;
+                SetGlows(on);
+                var step = Random.Range(0.04f, 0.12f);
+                t += step;
+                yield return new WaitForSeconds(step);
+            }
+
+            if (m_RoomLights != null)
+                foreach (var light in m_RoomLights)
+                    if (light != null)
+                        light.enabled = false;
+            SetGlows(false);
+            if (m_Ambience != null)
+                foreach (var source in m_Ambience)
+                    if (source != null)
+                        source.Stop();
+            if (m_Clock != null)
+                m_Clock.StrikeMidnight();
+            Play(m_PowerDownClip);
+        }
+
+        void SetGlows(bool on)
+        {
+            if (m_LightGlows == null)
+                return;
+            var block = new MaterialPropertyBlock();
+            foreach (var glow in m_LightGlows)
+            {
+                if (glow == null)
+                    continue;
+                glow.GetPropertyBlock(block);
+                if (on)
+                    block.Clear();
+                else
+                    block.SetColor("_EmissionColor", Color.black);
+                glow.SetPropertyBlock(block);
+            }
         }
 
         Vector3 HeadPoint(Vector3 local)
