@@ -56,6 +56,7 @@ namespace UiTEscapeRoom.Interactables
         float m_NextCheck;
         float m_NextChime;
         bool m_Done;
+        bool m_Highlighted;
 
         /// <summary>Whether the hints have finished for good.</summary>
         public bool done => m_Done;
@@ -104,6 +105,9 @@ namespace UiTEscapeRoom.Interactables
                 Finish();
         }
 
+        /// <summary>Shows the outline regardless of the flashlight, e.g. to point out what to do next.</summary>
+        public void Highlight(bool on) => m_Highlighted = on;
+
         /// <summary>Stops every hint for good.</summary>
         public void Finish()
         {
@@ -117,7 +121,7 @@ namespace UiTEscapeRoom.Interactables
                 Finish(); // used up, e.g. locked into the hammer
 
             var held = m_Grab != null && m_Grab.isSelected;
-            var active = !m_Done && !held;
+            var active = !m_Done && !held && Game.GameSettings.findHints;
 
             if (active && Time.time >= m_NextCheck)
             {
@@ -126,7 +130,7 @@ namespace UiTEscapeRoom.Interactables
                     m_LitUntil = Time.time + m_OutlineHold;
             }
 
-            var target = active && Time.time < m_LitUntil ? 1f : 0f;
+            var target = (active && Time.time < m_LitUntil) || (m_Highlighted && !held && !m_Done) ? 1f : 0f;
             var speed = target > m_Fade ? 4f : 1.5f;
             var fade = Mathf.MoveTowards(m_Fade, target, speed * Time.deltaTime);
             if (!Mathf.Approximately(fade, m_Fade))
