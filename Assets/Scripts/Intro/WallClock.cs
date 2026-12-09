@@ -67,6 +67,14 @@ namespace UiTEscapeRoom.Intro
             Show();
         }
 
+        /// <summary>Shows seven in the morning and stops ticking: the player has slept through the night.</summary>
+        public void ShowMorning()
+        {
+            m_Midnight = true;
+            m_Seconds = 8 * 3600f;
+            Show();
+        }
+
         // Hands jump a whole second at a time, as a quartz clock's do.
         void Show()
         {
