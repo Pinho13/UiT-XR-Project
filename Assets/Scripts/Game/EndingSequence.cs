@@ -95,6 +95,7 @@ namespace UiTEscapeRoom.Ending
             if (m_DoorSource != null && m_SlamClip != null)
                 m_DoorSource.PlayOneShot(m_SlamClip);
             CameraShake.Add(0.25f);
+            Player.PlayerBreathing.AddExertion(0.7f);
             if (m_Hans != null)
                 m_Hans.SetActive(true);
             for (var t = 0f; t < m_HansFor; t += 0.07f)

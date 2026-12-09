@@ -190,6 +190,7 @@ namespace UiTEscapeRoom.Interactables
             m_Figure.localScale = m_FigureEndScale * m_StartScale;
             m_Figure.gameObject.SetActive(true);
 
+            Player.PlayerBreathing.AddExertion(1f);
             if (m_ScareAudio != null && m_ScareClip != null)
             {
                 m_ScareAudio.clip = m_ScareClip;
