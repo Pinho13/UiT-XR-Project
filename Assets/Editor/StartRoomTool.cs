@@ -424,7 +424,7 @@ namespace UiTEscapeRoom.EditorTools
         /// A push button made from a copy of the classroom keypad key, so it presses, lights and clicks the same.
         /// Its root's +Z points into the wall: place it with the face toward the player along -Z.
         /// </summary>
-        static PushButton Button(Transform parent, string name, Vector3 position, Quaternion rotation)
+        internal static PushButton Button(Transform parent, string name, Vector3 position, Quaternion rotation)
         {
             var prefab = EnsureButtonPrefab();
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
@@ -474,7 +474,7 @@ namespace UiTEscapeRoom.EditorTools
 
         // ------------------------------------------------------------------ helpers
 
-        static Material Palette(string name) => AssetDatabase.LoadAssetAtPath<Material>(k_Palette + name + ".mat");
+        internal static Material Palette(string name) => AssetDatabase.LoadAssetAtPath<Material>(k_Palette + name + ".mat");
 
         static void SetMaterial(Transform room, string path, string material)
         {
@@ -483,7 +483,7 @@ namespace UiTEscapeRoom.EditorTools
                 t.GetComponent<Renderer>().sharedMaterial = Palette(material);
         }
 
-        static GameObject Box(Transform parent, string name, Vector3 position, Vector3 size, Material material)
+        internal static GameObject Box(Transform parent, string name, Vector3 position, Vector3 size, Material material)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name;
@@ -495,7 +495,7 @@ namespace UiTEscapeRoom.EditorTools
             return go;
         }
 
-        static GameObject Cylinder(Transform parent, string name, Vector3 position, Vector3 size, Quaternion rotation, Material material)
+        internal static GameObject Cylinder(Transform parent, string name, Vector3 position, Vector3 size, Quaternion rotation, Material material)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             go.name = name;
@@ -523,7 +523,7 @@ namespace UiTEscapeRoom.EditorTools
             r.lightProbeUsage = LightProbeUsage.BlendProbes;
         }
 
-        static TextMeshPro Text(Transform parent, string name, TMP_FontAsset font, Material material, string value, float size, Color color,
+        internal static TextMeshPro Text(Transform parent, string name, TMP_FontAsset font, Material material, string value, float size, Color color,
             Vector3 position, Vector2 box, Quaternion rotation)
         {
             var go = new GameObject(name, typeof(RectTransform));
@@ -543,7 +543,7 @@ namespace UiTEscapeRoom.EditorTools
             return text;
         }
 
-        static void Spatial(AudioSource audio, float range)
+        internal static void Spatial(AudioSource audio, float range)
         {
             audio.playOnAwake = false;
             audio.spatialBlend = 1f;
@@ -563,7 +563,7 @@ namespace UiTEscapeRoom.EditorTools
             audio.minDistance = 1.5f;
         }
 
-        static void SetArray(SerializedProperty list, Object[] items)
+        internal static void SetArray(SerializedProperty list, Object[] items)
         {
             list.arraySize = items.Length;
             for (var i = 0; i < items.Length; i++)
