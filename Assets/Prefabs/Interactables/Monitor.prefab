@@ -489,7 +489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Interactables.Monitor
   m_ScreenRenderer: {fileID: 2367614069106594762}
-  m_ScreenOnMaterial: {fileID: 2100000, guid: c6794fffb9f64c447becb1fa60e4bafb, type: 2}
+  m_ScreenOnMaterial: {fileID: 2100000, guid: a15c5612fff4f9340a21629a063241f7, type: 2}
   m_ScreenOffMaterial: {fileID: 2100000, guid: 44b785c1764aa18418f4724369216ce6, type: 2}
   m_ScreenText: {fileID: 6762770192061640444}
   m_DisplayText: 4729
@@ -498,6 +498,8 @@ MonoBehaviour:
   m_PowerOnClip: {fileID: 8300000, guid: b319a2e4ff8f5d840b82d8635b645d22, type: 3}
   m_PowerOffClip: {fileID: 8300000, guid: d14b106713a74b448bcab90869f1706e, type: 3}
   m_StartOn: 0
+  m_PowerOnTime: 0.55
+  m_PowerOffTime: 0.2
 --- !u!1001 &5335582311064252695
 PrefabInstance:
   m_ObjectHideFlags: 0
