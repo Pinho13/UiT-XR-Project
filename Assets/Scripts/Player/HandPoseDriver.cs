@@ -17,8 +17,6 @@ namespace UiTEscapeRoom.Player
     /// - Free hand: middle, ring and pinky follow the grip; the index follows the trigger (pointing when only the grip is held).
     /// - Holding an object with a <see cref="GripPose"/>: the hand moves onto its grip point and closes to its finger curls.
     /// - Holding something without one: the hand stays closed.
-    /// - Other scripts can override the fingers (e.g. pointing at a button) and lean the hand toward something
-    ///   it is about to grab (<see cref="SetFingerOverride"/>, <see cref="SetHoverPose"/>).
     /// </remarks>
     public class HandPoseDriver : MonoBehaviour
     {
@@ -77,12 +75,6 @@ namespace UiTEscapeRoom.Player
         GripPose m_LastPose;
         GripPose m_CarriedPose;
 
-        Vector3 m_OverrideCurl;
-        float m_OverrideWeight;
-        GripPose m_HoverPose;
-        float m_HoverTarget;
-        float m_Hover;
-
         static readonly string[] k_FingerNames = { "Thumb", "Index", "Middle", "Ring", "Pinky" };
 
         public bool holdingFlashlight
@@ -102,51 +94,6 @@ namespace UiTEscapeRoom.Player
 
         /// <summary>Centre of the closed fist.</summary>
         public Transform gripFrame => m_GripFrame;
-
-        /// <summary>Whether the hand holds something, through the interactor or carried outside it.</summary>
-        public bool isHolding => HeldPose() != null || m_HoldingFlashlight || (m_Interactor != null && m_Interactor.hasSelection);
-
-        /// <summary>
-        /// Blends the fingers toward the given curls (0 open, 1 closed) for this frame. Call every frame it applies.
-        /// </summary>
-        public void SetFingerOverride(float thumb, float index, float others, float weight)
-        {
-            m_OverrideCurl = new Vector3(thumb, index, others);
-            m_OverrideWeight = Mathf.Clamp01(weight);
-        }
-
-        /// <summary>
-        /// Leans the hand part of the way onto <paramref name="pose"/>'s grip (0 none, 1 fully), e.g. toward
-        /// something within reach. Pass null to stop. Held objects always take priority.
-        /// </summary>
-        public void SetHoverPose(GripPose pose, float amount)
-        {
-            if (pose != null)
-                m_HoverPose = pose;
-            m_HoverTarget = pose != null ? Mathf.Clamp01(amount) : 0f;
-        }
-
-        /// <summary>World position of the tip of the index finger.</summary>
-        public Vector3 IndexTip()
-        {
-            var joints = m_Fingers[1];
-            if (joints == null || joints.Count == 0)
-                return transform.position;
-            var last = joints[joints.Count - 1].bone.position;
-            if (joints.Count < 2)
-                return last;
-            var previous = joints[joints.Count - 2].bone.position;
-            return last + (last - previous) * 0.9f;
-        }
-
-        /// <summary>Direction the index finger points, from its knuckle to its tip.</summary>
-        public Vector3 IndexDirection()
-        {
-            var joints = m_Fingers[1];
-            if (joints == null || joints.Count == 0)
-                return transform.forward;
-            return (IndexTip() - joints[0].bone.position).normalized;
-        }
 
         void Awake()
         {
@@ -224,14 +171,6 @@ namespace UiTEscapeRoom.Player
                 thumb = Mathf.Max(grip, trigger) * 0.8f;
             }
 
-            if (m_OverrideWeight > 0f && held == null)
-            {
-                thumb = Mathf.Lerp(thumb, m_OverrideCurl.x, m_OverrideWeight);
-                index = Mathf.Lerp(index, m_OverrideCurl.y, m_OverrideWeight);
-                others = Mathf.Lerp(others, m_OverrideCurl.z, m_OverrideWeight);
-            }
-            m_OverrideWeight = 0f;
-
             var k = 1f - Mathf.Exp(-m_Speed * Time.deltaTime);
             m_Curl[0] = Mathf.Lerp(m_Curl[0], thumb, k);
             m_Curl[1] = Mathf.Lerp(m_Curl[1], index, k);
@@ -246,13 +185,7 @@ namespace UiTEscapeRoom.Player
             m_Snap = Mathf.Lerp(m_Snap, held != null ? 1f : 0f, snapK);
             if (held == null && m_Snap < 0.001f)
                 m_LastPose = null;
-
-            // Leaning toward something within reach, only while nothing is held.
-            m_Hover = Mathf.Lerp(m_Hover, m_LastPose == null ? m_HoverTarget : 0f, 1f - Mathf.Exp(-12f * Time.deltaTime));
-            if (m_LastPose == null && m_Hover > 0.001f && m_HoverPose != null)
-                ApplyPlacement(m_HoverPose, m_Hover);
-            else
-                ApplyPlacement(m_LastPose, m_Snap);
+            ApplyPlacement(m_LastPose, m_Snap);
         }
 
         GripPose HeldPose()
