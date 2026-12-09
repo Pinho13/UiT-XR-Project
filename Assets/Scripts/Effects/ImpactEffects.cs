@@ -114,9 +114,9 @@ namespace UiTEscapeRoom.Effects
             if (s_Instance == null)
                 return;
             var s = s_Instance.Settings(surface);
-            var dustCount = Mathf.RoundToInt(Mathf.Lerp(3f, 9f, strength) * (broke ? 1.8f : 1f));
+            var dustCount = Mathf.RoundToInt(Mathf.Lerp(6f, 16f, strength) * (broke ? 1.8f : 1f));
             s_Instance.EmitDust(point + normal * 0.03f, normal, s.dust, dustCount, Mathf.Lerp(0.08f, 0.16f, strength), broke ? 0.9f : 0.5f);
-            var chips = Mathf.RoundToInt(Mathf.Lerp(2f, 8f, strength) * (broke ? 2f : 1f));
+            var chips = Mathf.RoundToInt(Mathf.Lerp(6f, 18f, strength) * (broke ? 2f : 1f));
             s_Instance.EmitChips(s.splinters ? s_Instance.m_Splinters : s_Instance.m_Chips, point + normal * 0.02f, normal, s.chips, chips, strength, s.splinters);
             s_Instance.Play(s.hit, point, Mathf.Lerp(0.45f, 1f, strength), 0.9f, 1.1f);
             if (broke)
@@ -138,12 +138,12 @@ namespace UiTEscapeRoom.Effects
                 return;
             var s = s_Instance.Settings(surface);
             var right = Vector3.Cross(Vector3.up, normal).normalized;
-            for (var i = 0; i < 26; i++)
+            for (var i = 0; i < 40; i++)
             {
                 var offset = right * UnityEngine.Random.Range(-0.5f, 0.5f) * size.x + Vector3.up * UnityEngine.Random.Range(-0.5f, 0.5f) * size.y;
                 s_Instance.EmitDust(centre + offset + normal * 0.1f, normal, s.dust, 2, 0.3f, 1.1f);
             }
-            s_Instance.EmitChips(s.splinters ? s_Instance.m_Splinters : s_Instance.m_Chips, centre, normal, s.chips, 30, 1f, s.splinters);
+            s_Instance.EmitChips(s.splinters ? s_Instance.m_Splinters : s_Instance.m_Chips, centre, normal, s.chips, 70, 1f, s.splinters);
             s_Instance.Play(new[] { s_Instance.m_CollapseClip }, centre, 1f, 0.95f, 1.05f);
             s_Instance.Play(s.breakClips, centre, 1f, 0.8f, 0.9f);
         }
@@ -213,7 +213,7 @@ namespace UiTEscapeRoom.Effects
             {
                 emit.position = point + UnityEngine.Random.insideUnitSphere * 0.02f;
                 var dir = (normal * 1.2f + UnityEngine.Random.insideUnitSphere + Vector3.up * 0.3f).normalized;
-                emit.velocity = dir * Mathf.Lerp(1.2f, 3.2f, strength) * UnityEngine.Random.Range(0.5f, 1.2f);
+                emit.velocity = dir * Mathf.Lerp(1.5f, 3.8f, strength) * UnityEngine.Random.Range(0.5f, 1.2f);
                 var s = UnityEngine.Random.Range(0.008f, 0.03f) * (splinters ? 2.2f : 1f);
                 emit.startSize3D = splinters ? new Vector3(s * 0.5f, s * 0.4f, s * 1.8f) : new Vector3(s, s * UnityEngine.Random.Range(0.6f, 1f), s * UnityEngine.Random.Range(0.7f, 1.2f));
                 emit.startLifetime = UnityEngine.Random.Range(1.5f, 3.5f);
@@ -234,7 +234,7 @@ namespace UiTEscapeRoom.Effects
             main.playOnAwake = false;
             main.loop = false;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = 600;
+            main.maxParticles = 1000;
             main.gravityModifier = 0.02f;
             var emission = ps.emission;
             emission.enabled = false;
@@ -282,7 +282,7 @@ namespace UiTEscapeRoom.Effects
             main.playOnAwake = false;
             main.loop = false;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = 400;
+            main.maxParticles = 800;
             main.gravityModifier = 1f;
             main.startSize3D = true;
             main.startRotation3D = true;
