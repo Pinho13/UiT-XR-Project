@@ -41,6 +41,9 @@ namespace UiTEscapeRoom.Game
         [SerializeField]
         AudioClip m_EscapeClip;
 
+        [SerializeField, Tooltip("Played on escaping instead of the end screen: the outside, then waking up in the start room.")]
+        UiTEscapeRoom.Ending.EndingSequence m_Ending;
+
         static GameManager s_Instance;
 
         int m_Score;
@@ -145,6 +148,15 @@ namespace UiTEscapeRoom.Game
             m_Escaped = true;
 
             var time = elapsedTime;
+            SaveResults(time);
+            if (m_Ending != null)
+            {
+                if (m_AudioSource != null && m_EscapeClip != null)
+                    m_AudioSource.PlayOneShot(m_EscapeClip);
+                m_Ending.Begin();
+                return;
+            }
+
             var minutes = Mathf.FloorToInt(time / 60f);
             var seconds = Mathf.FloorToInt(time % 60f);
 
@@ -168,6 +180,36 @@ namespace UiTEscapeRoom.Game
 
             if (m_RestartDelay > 0f)
                 StartCoroutine(RestartRoutine());
+        }
+
+        // Counts the notes read and keeps the results for the start room and the leaderboard.
+        void SaveResults(float time)
+        {
+            int notes = 0, notesTotal = 0, facts = 0, factsTotal = 0;
+            foreach (var paper in FindObjectsByType<Interactables.ReadablePaper>(FindObjectsSortMode.None))
+            {
+                if (paper.name.StartsWith("Note_NarvikFact"))
+                {
+                    factsTotal++;
+                    if (paper.hasBeenRead)
+                        facts++;
+                }
+                else if (paper.name.StartsWith("Note_"))
+                {
+                    notesTotal++;
+                    if (paper.hasBeenRead)
+                        notes++;
+                }
+            }
+            LastRun.time = time;
+            LastRun.score = m_Score;
+            LastRun.notesRead = notes;
+            LastRun.notesTotal = notesTotal;
+            LastRun.factsRead = facts;
+            LastRun.factsTotal = factsTotal;
+            LastRun.hintsOn = GameSettings.findHints;
+            LastRun.rank = Leaderboard.Add(time, m_Score);
+            LastRun.pending = true;
         }
 
         IEnumerator RestartRoutine()
