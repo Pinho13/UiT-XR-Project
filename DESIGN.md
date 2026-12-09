@@ -126,7 +126,8 @@ The start room is deliberately the only warm room, so leaving it feels like losi
 
 ### Story
 - **Why you're stuck:** you fell asleep studying in the classroom. It's the polar night, the lights have gone out and every door has locked. People say this is when Hans, the one-footed German soldier from Narvik's bunkers, walks the halls looking for his lost foot. The janitor bricked up the main door to keep him in until the sun comes back, and took the hammer apart so he couldn't use it.
-- **Told in six notes,** in the order the player finds them: a friend's note by where you wake up (with the door code hint), Narvik facts on the teacher's desk, a student's ghost story project, a campus newsletter and a diary page in the cafeteria, and the janitor's warning in the entrance hall (with the hammer hint).
+- **Told in notes,** in the order the player finds them: a friend's note by where you wake up (with the door code hint), a student's ghost story project, a campus newsletter and a diary page in the cafeteria, and the janitor's warning in the entrance hall (with the hammer hint).
+- **Narvik facts along the way:** five small fact cards ("Narvik fact 1/5"), one per stop: rock carvings in the classroom, the railway in the corridor, Rombaksbotn in the cafeteria, World War II on the stairwell landing, and the shipwrecks in the entrance hall.
 - **Real history stays real:** the rock carvings, the 1902 railway, Rombaksbotn, the 1940 battles and the wrecks in the fjord are told as facts; Hans, Svarta Bjørn's death and the wedding creature as legends. Short sentences, one idea each.
 - Built by `UiT/Build Story Papers` (`Assets/Editor/StoryPapersTool.cs`); the text lives there.
 
