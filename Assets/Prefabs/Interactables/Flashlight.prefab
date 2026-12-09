@@ -467,7 +467,7 @@ Light:
   m_Intensity: 10
   m_Range: 20
   m_SpotAngle: 50
-  m_InnerSpotAngle: 25
+  m_InnerSpotAngle: 38
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -495,7 +495,7 @@ Light:
       e32: 0
       e33: 1
     m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
+  m_Cookie: {fileID: 2800000, guid: 854497cb1bebb7741b8fd9309a8d25f1, type: 3}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
   m_RenderMode: 0
