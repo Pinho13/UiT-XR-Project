@@ -6,7 +6,7 @@ namespace UiTEscapeRoom.Player
     /// A kinematic capsule that follows the player's body and shoves loose props (chairs, bins) out of the way.
     /// </summary>
     /// <remarks>
-    /// The character controller ignores the props layer, so walking is never blocked by them. Instead this
+    /// The character controller ignores every collider on the props layer, so walking is never blocked by them. Instead this
     /// capsule, on a layer that only touches props, pushes them aside so they slide and swing around.
     /// Large jumps (teleports) move the capsule without sweeping through everything in between.
     /// </remarks>
@@ -45,10 +45,25 @@ namespace UiTEscapeRoom.Player
             transform.SetParent(null, true);
         }
 
+        [SerializeField, Tooltip("Layer of the props the player walks through and shoves.")]
+        string m_PropsLayerName = "Props";
+
         void Start()
         {
-            if (m_Body != null)
-                m_Rigidbody.position = Feet();
+            if (m_Body == null)
+                return;
+
+            m_Rigidbody.position = Feet();
+
+            // Let the player walk through props: ignore each one individually rather than excluding the layer.
+            var props = LayerMask.NameToLayer(m_PropsLayerName);
+            if (props < 0)
+                return;
+            foreach (var col in FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (col.gameObject.layer == props)
+                    Physics.IgnoreCollision(m_Body, col, true);
+            }
         }
 
         void FixedUpdate()

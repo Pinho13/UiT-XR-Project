@@ -27,10 +27,12 @@ namespace UiTEscapeRoom.Player
         readonly Dictionary<Collider, int> m_OriginalLayers = new Dictionary<Collider, int>();
         readonly Dictionary<IXRSelectInteractable, int> m_HoldCounts = new Dictionary<IXRSelectInteractable, int>();
         int m_HeldLayer = -1;
+        int m_PropsLayer = -1;
 
         void Awake()
         {
             m_HeldLayer = LayerMask.NameToLayer(m_HeldLayerName);
+            m_PropsLayer = LayerMask.NameToLayer("Props");
             if (m_HeldLayer < 0)
                 Debug.LogWarning($"{nameof(HeldObjectPhysics)}: layer '{m_HeldLayerName}' does not exist.", this);
 
@@ -114,7 +116,8 @@ namespace UiTEscapeRoom.Player
                     m_OriginalLayers.Remove(col);
                 }
 
-                if (m_CharacterController != null)
+                // Props stay walk-through after being carried (see PlayerBodyPusher).
+                if (m_CharacterController != null && col.gameObject.layer != m_PropsLayer)
                     Physics.IgnoreCollision(m_CharacterController, col, false);
             }
         }

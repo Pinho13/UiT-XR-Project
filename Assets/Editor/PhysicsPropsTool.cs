@@ -13,8 +13,9 @@ namespace UiTEscapeRoom.EditorTools
     /// can bump and pick up, and sets up the player's body pusher.
     /// </summary>
     /// <remarks>
-    /// Props go on the "Props" layer, which the player's character controller ignores, so they never block
-    /// walking: a capsule on the "Player Body" layer shoves them instead. Lightmaps are kept (only batching and
+    /// Props go on the "Props" layer. The player's character controller ignores them (see
+    /// <see cref="PlayerBodyPusher"/>), so they never block walking: a capsule on the "Player Body" layer
+    /// shoves them instead. Lightmaps are kept (only batching and
     /// occlusion flags are removed), so no rebake is needed.
     /// </remarks>
     public static class PhysicsPropsTool
@@ -189,8 +190,9 @@ namespace UiTEscapeRoom.EditorTools
                 return;
             }
 
+            // The body pusher makes the player ignore each prop at runtime; no layer exclusion on the controller itself.
             Undo.RecordObject(controller, "Physics props");
-            controller.excludeLayers |= 1 << props;
+            controller.excludeLayers &= ~(1 << props);
 
             // Don't count props as ground: no standing on chairs.
             foreach (var mb in controller.GetComponentsInChildren<MonoBehaviour>(true))
