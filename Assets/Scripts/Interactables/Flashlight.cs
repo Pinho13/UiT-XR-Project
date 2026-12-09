@@ -40,6 +40,9 @@ namespace UiTEscapeRoom.Interactables
 
         public bool isOn => m_IsOn;
 
+        /// <summary>The beam's spot light.</summary>
+        public Light spotLight => m_SpotLight;
+
         void Awake()
         {
             m_GrabInteractable = GetComponent<XRGrabInteractable>();
