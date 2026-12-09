@@ -154,6 +154,12 @@ The start room is deliberately the only warm room, so leaving it feels like losi
 - Effect materials use the palette (sparks in Warm Light, rain in Moonlight). Additive effects stay small so they don't bloom out.
 - **Audio supports the light.** Every light event with a source (spark, flicker, monitor power-on) has a sound at that spot. Ambient sound is low, and silence is allowed.
 
+### Hits and breaking
+- **Every hammer hit answers.** The hammer sweeps its head each physics step, so fast swings never pass through. A landed hit gives a haptic pulse scaled to the swing, a small position-only camera shake (`CameraShake` on the rig's Camera Offset, never rotation), dust, and chips or splinters in the colour of what was hit.
+- **Targets break where they are hit.** Anything the hammer can damage implements `IHammerTarget` and plays its own effects through `ImpactEffects` (`Hard`, `Wood`, `Brick`).
+- **Pieces are never the same twice.** Debris uses `ChunkMeshes`: 14 rubble shapes, 6 chipped bricks and 10 splinters, each tinted and sized per piece. Debris doesn't collide with the player, and the oldest pieces shrink away past 170.
+- **Impact sounds** live in `Assets/Audio/Impacts`: wood knocks and a snap, brick hits and a break, small debris clacks, a plain surface knock and the wall collapse rumble.
+
 ## 10. Do and don't
 
 | Do | Don't |
@@ -201,6 +207,9 @@ What exists today and what to change, roughly in order of impact.
 - [x] A faint moonlight shaft through the classroom window (`UiT/Light Shaft`).
 - [x] Posters in the corridor, a notice board in the classroom and a few dropped papers.
 - [x] Fade in from black at the start and a short blink on each teleport.
+- [x] The exit is boarded up: a hastily laid brick wall closes in the revolving door, with planks nailed across it on two posts. A faint green glow through a couple of missing bricks shows the way out. Built by `UiT/Build Exit Barricade` (`Assets/Editor/BarricadeTool.cs`); run it again after changing the tool.
+  - **Planks** (`BreakablePlank`) splinter and wobble on each hit and snap at the hit point after two, the halves swinging from their nails.
+  - **The wall** (`BrickWall`) cracks bricks and knocks out a hole where it's hit; bricks with nothing under them drop out whole. Once a fifth of the doorway is gone the middle caves in. The exit opens when every plank is snapped and the wall is through.
 - [ ] Props that are still basic blocks (desks, chairs, cafeteria tables, revolving door) could get bevelled low-poly models.
 
 ### Interactable models
