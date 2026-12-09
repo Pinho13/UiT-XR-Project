@@ -121,6 +121,15 @@ The start room is deliberately the only warm room, so leaving it feels like losi
 - **Grabbables:** sized and shaped to look holdable. A grab point should be obvious (handle, grip, edge).
 - **Grips:** every grabbable the player holds has a `GripPose` and a "Grip Point" child at the centre of its handle (Z along the handle toward the thumb, Y the way the knuckles face). The grip point is also the grab attach transform. The hand moves onto it and closes to the pose's finger curls, so the same grip works for both hands. Tune the curls until the fingertips just touch the handle.
 
+- **Find hints:** things the player has to find (the three hammer parts) have a `Findable`. When the flashlight beam lands on one, a thin Amber outline (`UiT/Find Outline`) fades in around it, and while the player is on the same floor within 7 m a soft chime plays from it, more often the closer they get. The hints stop while it's held and for good once it's used. `UiT/Set Up Find Hints` (`Assets/Editor/FindHintsTool.cs`) adds them; the outline meshes are made there with smoothed normals.
+- **Readable papers** (`ReadablePaper`): picked up by the bottom edge, the sheet turns its written side to the eyes and brightens, so it can be read in the dark. Body text is a plain sans in the biggest size that fits; handwritten notes keep the marker font for their titles only. Papers get the outline too, until first picked up.
+
+### Story
+- **Why you're stuck:** you fell asleep studying in the classroom. It's the polar night, the lights have gone out and every door has locked. People say this is when Hans, the one-footed German soldier from Narvik's bunkers, walks the halls looking for his lost foot. The janitor bricked up the main door to keep him in until the sun comes back, and took the hammer apart so he couldn't use it.
+- **Told in six notes,** in the order the player finds them: a friend's note by where you wake up (with the door code hint), Narvik facts on the teacher's desk, a student's ghost story project, a campus newsletter and a diary page in the cafeteria, and the janitor's warning in the entrance hall (with the hammer hint).
+- **Real history stays real:** the rock carvings, the 1902 railway, Rombaksbotn, the 1940 battles and the wrecks in the fjord are told as facts; Hans, Svarta Bjørn's death and the wedding creature as legends. Short sentences, one idea each.
+- Built by `UiT/Build Story Papers` (`Assets/Editor/StoryPapersTool.cs`); the text lives there.
+
 ### Player hands and arms
 - The hands use `UiT/Stylized Skin` (`Assets/Shaders/StylizedSkin.shader`): wrapped diffuse with a warm tint, a soft rim and a faint highlight, so they read as rounded in the dark without looking glossy.
 - `PlayerArms` draws dark sleeved arms from estimated shoulders (below and behind the head, turning lazily with it) to the wrists. A short cuff stays in line with the hand so the wrist always disappears into the sleeve, and the arm stretches rather than coming apart if the hand reaches too far.
