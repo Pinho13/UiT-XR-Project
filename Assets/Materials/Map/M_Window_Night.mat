@@ -27,7 +27,7 @@ Material:
     m_Floats:
     - _Rain: 0.5
     - _Reflection: 0.5
-    - _TownDensity: 0.15
+    - _TownDensity: 0.1
     m_Colors:
     - _FarRidge: {r: 0.02, g: 0.026, b: 0.036, a: 1}
     - _MoonDirection: {r: -0.6222441, g: 0.7226061, b: 0.30108595, a: 0}
