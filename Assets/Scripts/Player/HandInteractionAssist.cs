@@ -1,6 +1,7 @@
 using UiTEscapeRoom.Interactables;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace UiTEscapeRoom.Player
@@ -12,7 +13,8 @@ namespace UiTEscapeRoom.Player
     /// - Near a button (<see cref="IPokeButton"/>) the hand locks on: it points, turns to face the button and
     ///   reaches the fingertip onto it. Pulling the trigger, or pushing toward it, plays a press and presses it,
     ///   even when the controller is a few centimetres off.
-    /// - Near something grabbable the hand leans toward its grip, so grabbing visibly reaches for it.
+    /// - Near something grabbable the hand reaches out onto its grip, so grabbing visibly goes to it; when grabbed,
+    ///   the object then rides back to the controller with the hand.
     /// Runs after <see cref="HandPoseDriver"/> and before <see cref="PlayerArms"/>, so the arms follow the reach.
     /// </remarks>
     [DefaultExecutionOrder(50)]
@@ -45,10 +47,10 @@ namespace UiTEscapeRoom.Player
 
         [Header("Grabbing")]
         [SerializeField, Tooltip("Distance from the hand within which it leans toward a grabbable object, in metres.")]
-        float m_GrabLeanRange = 0.3f;
+        float m_GrabLeanRange = 0.32f;
 
         [SerializeField, Range(0f, 1f), Tooltip("How far the hand leans onto the grip of a hovered object.")]
-        float m_GrabLean = 0.45f;
+        float m_GrabLean = 1f;
 
         readonly Collider[] m_Hits = new Collider[16];
         IPokeButton m_Target;
@@ -206,16 +208,20 @@ namespace UiTEscapeRoom.Player
             if (m_GrabInteractor == null)
                 return;
 
+            // Look for grabbable objects around the hand ourselves: the grab interactor only hovers things
+            // that are already almost in the hand, which left nothing to reach for.
             GripPose best = null;
             var bestDistance = m_GrabLeanRange;
             if (!holding && m_Target == null && m_GrabInteractor.isActiveAndEnabled && m_Hand.gripFrame != null)
             {
-                var from = m_Hand.gripFrame.position;
-                foreach (var hovered in m_GrabInteractor.interactablesHovered)
+                var from = m_Hand.transform.parent != null ? m_Hand.transform.parent.position : m_Hand.gripFrame.position;
+                var count = Physics.OverlapSphereNonAlloc(from, m_GrabLeanRange, m_Hits, ~0, QueryTriggerInteraction.Ignore);
+                for (var i = 0; i < count; i++)
                 {
-                    if (!(hovered is Component component))
+                    var grab = m_Hits[i].GetComponentInParent<XRGrabInteractable>();
+                    if (grab == null || !grab.isActiveAndEnabled || grab.isSelected)
                         continue;
-                    var pose = component.GetComponentInParent<GripPose>();
+                    var pose = grab.GetComponentInChildren<GripPose>();
                     if (pose == null || pose.gripPoint == null)
                         continue;
                     var distance = Vector3.Distance(from, pose.gripPoint.position);
@@ -228,7 +234,11 @@ namespace UiTEscapeRoom.Player
             }
 
             if (best != null)
-                m_Hand.SetHoverPose(best, m_GrabLean * Mathf.SmoothStep(0f, 1f, 1f - bestDistance / m_GrabLeanRange));
+            {
+                // Full reach when close, fading out toward the edge of the range.
+                var closeness = Mathf.InverseLerp(m_GrabLeanRange, m_GrabLeanRange * 0.4f, bestDistance);
+                m_Hand.SetHoverPose(best, m_GrabLean * Mathf.SmoothStep(0f, 1f, closeness));
+            }
             else
                 m_Hand.SetHoverPose(null, 0f);
         }

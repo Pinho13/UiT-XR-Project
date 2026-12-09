@@ -287,8 +287,8 @@ MonoBehaviour:
   m_MaxReach: 0.14
   m_HoverGap: 0.025
   m_PressTime: 0.28
-  m_GrabLeanRange: 0.3
-  m_GrabLean: 0.45
+  m_GrabLeanRange: 0.32
+  m_GrabLean: 1
 --- !u!4 &3584706854467654635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4589949902939316635, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
@@ -1047,8 +1047,8 @@ MonoBehaviour:
   m_MaxReach: 0.14
   m_HoverGap: 0.025
   m_PressTime: 0.28
-  m_GrabLeanRange: 0.3
-  m_GrabLean: 0.45
+  m_GrabLeanRange: 0.32
+  m_GrabLean: 1
 --- !u!4 &5709985904022428315 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3322518430569621596, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
