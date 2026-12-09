@@ -162,7 +162,7 @@ namespace UiTEscapeRoom.EditorTools
                 {
                     var px = cx + Mathf.Cos(start + s) * radius;
                     var py = cy + Mathf.Sin(start + s) * radius * 0.45f;
-                    Stamp(shade, w, h, px, py, thickness, strength * 0.08f);
+                    Stamp(shade, w, h, px, py, thickness, strength * 0.04f);
                 }
             }
 
@@ -177,7 +177,7 @@ namespace UiTEscapeRoom.EditorTools
                     var length = 8 + rng.Next(22);
                     var amp = 4f + (float)rng.NextDouble() * 9f;
                     for (var t = 0; t < length; t++)
-                        Stamp(shade, w, h, x + t, y + Mathf.Sin(t * 0.7f + row) * amp, 2.5f, 0.05f);
+                        Stamp(shade, w, h, x + t, y + Mathf.Sin(t * 0.7f + row) * amp, 2.5f, 0.035f);
                     x += length + 10 + rng.Next(20);
                 }
             }
