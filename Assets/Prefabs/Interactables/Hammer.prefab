@@ -77,6 +77,10 @@ MonoBehaviour:
     m_Bits: 4294967003
   m_AudioSource: {fileID: 555277364874306076}
   m_ThudClip: {fileID: 8300000, guid: b582cc8ad962dc7428800ca5efd2be9e, type: 3}
+  m_WhooshClips:
+  - {fileID: 8300000, guid: 9721cfa1f66ed834b8fab21d1f8b8c29, type: 3}
+  - {fileID: 8300000, guid: 8a8b0f74e16dd5543b833eaf40b70674, type: 3}
+  m_WhooshSpeed: 2.6
 --- !u!82 &555277364874306076
 AudioSource:
   m_ObjectHideFlags: 0

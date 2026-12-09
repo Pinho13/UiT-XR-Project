@@ -37,6 +37,14 @@ namespace UiTEscapeRoom.Interactables
         [SerializeField, Tooltip("Played when a hit is too weak to break anything.")]
         AudioClip m_ThudClip;
 
+        [SerializeField, Tooltip("Rush of air played on a fast swing.")]
+        AudioClip[] m_WhooshClips;
+
+        [SerializeField, Tooltip("Head speed (m/s) that makes a whoosh.")]
+        float m_WhooshSpeed = 2.6f;
+
+        float m_LastWhoosh = -1f;
+
         Vector3 m_LastPosition;
         Vector3 m_Velocity;
         float m_LastHitTime = -1f;
@@ -74,6 +82,8 @@ namespace UiTEscapeRoom.Interactables
                 return;
             }
 
+            Whoosh();
+
             if (speed < m_MinSpeed || Time.time - m_LastHitTime < m_HitCooldown || travel.sqrMagnitude < 1e-8f)
                 return;
 
@@ -96,6 +106,20 @@ namespace UiTEscapeRoom.Interactables
                 return;
 
             Strike(m_Hits[best]);
+        }
+
+        // A fast swing of a held hammer cuts the air; swinging also makes the player breathe harder.
+        void Whoosh()
+        {
+            if (m_Grab == null || !m_Grab.isSelected || speed < m_WhooshSpeed || Time.time - m_LastWhoosh < 0.45f)
+                return;
+            m_LastWhoosh = Time.time;
+            Player.PlayerBreathing.AddExertion(0.08f);
+            if (m_AudioSource != null && m_WhooshClips != null && m_WhooshClips.Length > 0)
+            {
+                var k = Mathf.InverseLerp(m_WhooshSpeed, m_MaxSpeed, speed);
+                m_AudioSource.PlayOneShot(m_WhooshClips[Random.Range(0, m_WhooshClips.Length)], Mathf.Lerp(0.35f, 0.8f, k));
+            }
         }
 
         bool IsOwn(Collider other)
@@ -133,6 +157,7 @@ namespace UiTEscapeRoom.Interactables
             }
 
             Buzz(Mathf.Lerp(0.35f, 1f, strength), Mathf.Lerp(0.05f, 0.14f, strength));
+            Player.PlayerBreathing.AddExertion(Mathf.Lerp(0.05f, 0.15f, strength));
         }
 
         void Buzz(float amplitude, float duration)

@@ -186,6 +186,13 @@ The start room is deliberately the only warm room, so leaving it feels like losi
 - **Pieces are never the same twice.** Debris uses `ChunkMeshes`: 14 rubble shapes, 6 chipped bricks and 10 splinters, each tinted and sized per piece. Debris doesn't collide with the player, and the oldest pieces shrink away past 170.
 - **Impact sounds** live in `Assets/Audio/Impacts`: wood knocks and a snap, brick hits and a break, small debris clacks, a plain surface knock and the wall collapse rumble.
 
+### Sound around the player
+- **Locked doors:** every door with nothing behind it rattles its latch when grabbed and says "Door locked" (the elevator: "The elevator has no power").
+- **Footsteps** on every 0.7 m walked, and **breathing** that is barely there when calm, and gets faster and louder after hammer swings and scares, then settles.
+- **Hammer:** a rush of air on a fast swing.
+- **The building:** a low drone under everything, and every 15-30 s a sound somewhere 6-13 m away: a creak, knocking pipes, a far door. Sometimes Hans's uneven steps (step, crutch, drag) pass behind the player. All quiet once outside.
+- Set up by `UiT/Set Up Sounds` (`Assets/Editor/SoundTool.cs`); the sounds are generated in `Assets/Audio/Doors`, `Player` and `Ambience`.
+
 ## 10. Do and don't
 
 | Do | Don't |
