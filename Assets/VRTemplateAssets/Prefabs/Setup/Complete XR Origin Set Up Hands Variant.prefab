@@ -234,6 +234,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2576277652969372420, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6177974657787627502}
+    - targetCorrespondingSourceObject: {fileID: 2576277652969372420, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7400235706578115419}
   m_SourcePrefab: {fileID: 100100000, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
 --- !u!1 &3300415160652302708 stripped
 GameObject:
@@ -264,6 +267,28 @@ MonoBehaviour:
   m_JointWeights: {x: 0.95, y: 1.15, z: 0.8}
   m_Speed: 18
   m_SnapSpeed: 30
+--- !u!114 &7400235706578115419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3300415160652302708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f87216ce1c3c45a9137b525e35a17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Player.HandInteractionAssist
+  m_Hand: {fileID: 6177974657787627502}
+  m_PokePoint: {fileID: 2542845489261962960}
+  m_GrabInteractor: {fileID: 8629926924687228403}
+  m_Trigger: {fileID: -3908803764926266157, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_LockRadius: 0.14
+  m_MaxReach: 0.14
+  m_HoverGap: 0.025
+  m_PressTime: 0.28
+  m_GrabLeanRange: 0.32
+  m_GrabLean: 1
 --- !u!4 &3584706854467654635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4589949902939316635, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
@@ -964,6 +989,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2576277652969372420, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6370412335203758110}
+    - targetCorrespondingSourceObject: {fileID: 2576277652969372420, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3477500840603455321}
   m_SourcePrefab: {fileID: 100100000, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
 --- !u!4 &1558950881972016854 stripped
 Transform:
@@ -999,6 +1027,28 @@ MonoBehaviour:
   m_JointWeights: {x: 0.95, y: 1.15, z: 0.8}
   m_Speed: 18
   m_SnapSpeed: 30
+--- !u!114 &3477500840603455321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4820755843092892099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f87216ce1c3c45a9137b525e35a17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Player.HandInteractionAssist
+  m_Hand: {fileID: 6370412335203758110}
+  m_PokePoint: {fileID: 195172198697435849}
+  m_GrabInteractor: {fileID: 1644703820982035308}
+  m_Trigger: {fileID: -8654792680252043297, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_LockRadius: 0.14
+  m_MaxReach: 0.14
+  m_HoverGap: 0.025
+  m_PressTime: 0.28
+  m_GrabLeanRange: 0.32
+  m_GrabLean: 1
 --- !u!4 &5709985904022428315 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3322518430569621596, guid: 1d1689ae50a8a104c9ab9eabe6f00d6c, type: 3}
@@ -1081,6 +1131,10 @@ PrefabInstance:
       propertyPath: m_TransformToFollow
       value: 
       objectReference: {fileID: 9071543707602370755}
+    - target: {fileID: 3557840064565183711, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+      propertyPath: m_CastRadius
+      value: 0.14
+      objectReference: {fileID: 0}
     - target: {fileID: 3577313199264939796, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1096,6 +1150,10 @@ PrefabInstance:
     - target: {fileID: 5153517498714181929, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       propertyPath: m_SmoothTurnEnabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5786981526182599232, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+      propertyPath: m_CastRadius
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: 5831623572012434036, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       propertyPath: m_EnableTurnAround
@@ -1174,6 +1232,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7320829688676915279}
   m_SourcePrefab: {fileID: 100100000, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+--- !u!4 &195172198697435849 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7370869476678940946, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+  m_PrefabInstance: {fileID: 7277802326999645147}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &866406836232131125 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7564335182967548398, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
@@ -1183,6 +1246,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e3cd49dc1a38aff4fa00676ddd64cf4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1644703820982035308 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8227192243087186103, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+  m_PrefabInstance: {fileID: 7277802326999645147}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25a07ef133a37d140a87cdf1f1c75fdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &2469343163355645486 stripped
@@ -1196,6 +1270,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 496880615cd240be960d436c1c8ae570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &2542845489261962960 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5167303156274224395, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+  m_PrefabInstance: {fileID: 7277802326999645147}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &3752030747713321391 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5831623572012434036, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
