@@ -29,6 +29,9 @@ namespace UiTEscapeRoom.Interactables
         [SerializeField]
         Material m_LensOffMaterial;
 
+        [SerializeField, Tooltip("Optional dust motes that float in the beam while the light is on.")]
+        ParticleSystem m_BeamDust;
+
         [SerializeField, Tooltip("Whether the flashlight starts switched on.")]
         bool m_StartOn;
 
@@ -81,6 +84,14 @@ namespace UiTEscapeRoom.Interactables
 
             if (m_SpotLight != null)
                 m_SpotLight.enabled = on;
+
+            if (m_BeamDust != null)
+            {
+                if (on)
+                    m_BeamDust.Play(true);
+                else
+                    m_BeamDust.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
 
             if (m_LensRenderer != null)
             {
