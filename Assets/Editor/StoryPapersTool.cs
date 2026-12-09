@@ -39,7 +39,7 @@ namespace UiTEscapeRoom.EditorTools
         static readonly Color k_BlueInk = new Color(0.08f, 0.14f, 0.42f);
         static readonly Color k_RedInk = new Color(0.6f, 0.08f, 0.06f);
 
-        enum Style { Typed, Handwritten, Newsletter }
+        enum Style { Typed, Handwritten, Newsletter, Fact }
 
         struct Note
         {
@@ -50,6 +50,14 @@ namespace UiTEscapeRoom.EditorTools
             public Vector3 position; // a point above the surface it lies on
             public float yaw;
         }
+
+        static readonly Vector2 k_A5 = new Vector2(0.148f, 0.21f);
+
+        static Note Fact(int number, string heading, string text, Vector3 position, float yaw) => new Note
+        {
+            name = $"Note_NarvikFact_{number}", style = Style.Fact, title = $"NARVIK FACT {number}/5",
+            body = $"<b>{heading}</b>\n\n{text}", position = position, yaw = yaw,
+        };
 
         static readonly Note[] k_Notes =
         {
@@ -63,16 +71,11 @@ namespace UiTEscapeRoom.EditorTools
                        "The door code is on one of the computers.\n\n- Ida",
                 position = new Vector3(4.75f, 4.6f, 7.1f), yaw = 160f,
             },
-            new Note
-            {
-                name = "Note_NarvikFacts", style = Style.Typed, title = "NARVIK: 5 FACTS",
-                body = "<b>1.</b> 5,000 years ago, people carved pictures into the rocks here. Nobody knows why.\n\n" +
-                       "<b>2.</b> In 1902 the railway opened. It carries iron ore from Sweden to Narvik's harbour.\n\n" +
-                       "<b>3.</b> Rombaksbotn was the railway workers' village. 500 people lived there. After 1902 they all left. It became a ghost town.\n\n" +
-                       "<b>4.</b> In 1940, during World War II, big battles were fought here.\n\n" +
-                       "<b>5.</b> Many ships sank in the fjord. The wrecks are still down there.",
-                position = new Vector3(1.8f, 4.6f, 1.12f), yaw = -8f,
-            },
+            // Narvik facts, one per sheet, found along the way out.
+            Fact(1, "Rock carvings",
+                "About 5,000 years ago, people carved pictures into the rocks here in Narvik.\n\n" +
+                "Nobody knows for sure why they made them.",
+                new Vector3(1.8f, 4.6f, 1.12f), -8f), // classroom, teacher's desk
             new Note
             {
                 name = "Note_GhostStories", style = Style.Handwritten, title = "History project:\nNarvik ghost stories",
@@ -81,7 +84,15 @@ namespace UiTEscapeRoom.EditorTools
                        "<b>THE WEDDING</b> - guests saw a strange creature hiding under a table. It was never found.",
                 position = new Vector3(2.0f, 4.6f, 4.62f), yaw = 12f,
             },
+            Fact(2, "The railway",
+                "In 1902 the railway to Narvik was finished.\n\n" +
+                "Trains still carry iron ore from the mines in Sweden to Narvik's harbour. From there, ships take it around the world.",
+                new Vector3(7.6f, 4f, 14f), 75f), // corridor floor
             // Cafeteria.
+            Fact(3, "Rombaksbotn",
+                "Rombaksbotn was the village where the railway workers lived. Once, 500 people lived there.\n\n" +
+                "When the railway was done in 1902, everyone left. Today it is a ghost town.",
+                new Vector3(4.2f, 4.6f, 31.0f), 140f), // bistro table
             new Note
             {
                 name = "Note_Newsletter", style = Style.Newsletter, title = "NIGHT GUARD QUITS",
@@ -101,7 +112,15 @@ namespace UiTEscapeRoom.EditorTools
                        "Nobody is coming. I have to get out by myself.",
                 position = new Vector3(4.25f, 4.6f, 32.85f), yaw = -30f,
             },
+            Fact(4, "World War II",
+                "In 1940, during World War II, Germany and the Allies fought big battles for Narvik.\n\n" +
+                "Both sides wanted the iron ore that came through the harbour.",
+                new Vector3(0.9f, 0.5f, 27.9f), 200f), // stairwell, middle landing
             // Entrance hall, on the way to the hammer parts.
+            Fact(5, "Shipwrecks",
+                "Many ships sank in the fjord during the battles of 1940.\n\n" +
+                "The wrecks still lie on the bottom today. Divers come from far away to see them.",
+                new Vector3(-17.8f, -2.2f, 9.9f), 100f), // long table
             new Note
             {
                 name = "Note_Janitor", style = Style.Typed, title = "TO ANYONE LOCKED IN",
@@ -129,6 +148,7 @@ namespace UiTEscapeRoom.EditorTools
             var plain = SheetMaterial("Sheet_Plain", NewTexture(256, 362, (u, v) => Paperish(new Color(0.94f, 0.93f, 0.89f), u, v)));
             var notebook = SheetMaterial("Sheet_Notebook", NewTexture(256, 331, NotebookPage));
             var newsletter = SheetMaterial("Sheet_Newsletter", NewTexture(256, 362, NewsletterPage));
+            var factCard = SheetMaterial("Sheet_FactCard", NewTexture(256, 363, FactCard));
 
             var existing = GameObject.Find("Story_Papers");
             if (existing != null)
@@ -138,8 +158,8 @@ namespace UiTEscapeRoom.EditorTools
 
             foreach (var note in k_Notes)
             {
-                var size = note.style == Style.Handwritten ? k_Notebook : k_A4;
-                var sheet = note.style == Style.Handwritten ? notebook : note.style == Style.Newsletter ? newsletter : plain;
+                var size = note.style == Style.Handwritten ? k_Notebook : note.style == Style.Fact ? k_A5 : k_A4;
+                var sheet = note.style == Style.Handwritten ? notebook : note.style == Style.Newsletter ? newsletter : note.style == Style.Fact ? factCard : plain;
                 var paper = MakePaper(root.transform, note.name, size, sheet, outlineMaterial, rustle);
                 Write(paper.transform, note, size, sans, typed, hand);
                 Place(paper.transform, note.position, note.yaw);
@@ -226,6 +246,11 @@ namespace UiTEscapeRoom.EditorTools
                     top -= 0.045f; // under the printed masthead
                     titleHeight = 0.03f;
                     titleColor = k_Ink;
+                    titleFont = typed;
+                    break;
+                case Style.Fact:
+                    titleHeight = 0.02f;
+                    titleColor = new Color(0.03f, 0.32f, 0.38f);
                     titleFont = typed;
                     break;
                 default:
@@ -392,6 +417,17 @@ namespace UiTEscapeRoom.EditorTools
             // Torn-off perforation along the top.
             if (v > 0.985f && Mathf.Repeat(u * 40f, 1f) < 0.4f)
                 c *= 0.85f;
+            return Paperish(c, u, v);
+        }
+
+        // A handout card with a UiT teal stripe down the left edge.
+        static Color FactCard(float u, float v)
+        {
+            u = 1f - u;
+            v = 1f - v;
+            var c = new Color(0.94f, 0.93f, 0.89f);
+            if (u < 0.045f)
+                c = new Color(0.03f, 0.3f, 0.36f);
             return Paperish(c, u, v);
         }
 
