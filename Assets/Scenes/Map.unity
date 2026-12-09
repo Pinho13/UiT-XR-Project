@@ -58582,6 +58582,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 735653261}
   m_Mesh: {fileID: 4300000, guid: 63048140bd13f5a48b646256d8f6d429, type: 2}
+--- !u!1 &736943552 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 1628593479}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &736943553 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
@@ -58592,6 +58597,24 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 4295892835532738850, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
   m_PrefabInstance: {fileID: 1628593479}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &736943561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736943552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e5050ed9105e0d47a2913acd3aa6f7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Player.FallRescue
+  m_Body: {fileID: 736943560}
+  m_Fade: {fileID: 1628593482}
+  m_FallDistance: 2.5
+  m_GroundLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &738241599
 GameObject:
   m_ObjectHideFlags: 0
@@ -123417,7 +123440,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7917674758326848202, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 536268968}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 736943561}
   m_SourcePrefab: {fileID: 100100000, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
 --- !u!4 &1628593480 stripped
 Transform:
@@ -123429,6 +123455,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7917674758326848207, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
   m_PrefabInstance: {fileID: 1628593479}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1628593482 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 485939397723512213, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 1628593479}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f890933d247744e8af5d9d54b05df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiTEscapeRoom.Player.HeadWallFade
 --- !u!1 &1628887156
 GameObject:
   m_ObjectHideFlags: 0
