@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Window_Night
+  m_Shader: {fileID: 4800000, guid: 3fcd88d79e3ce884aa400be6657b2008, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Rain: 0.5
+    - _Reflection: 0.5
+    - _TownDensity: 0.15
+    m_Colors:
+    - _FarRidge: {r: 0.02, g: 0.026, b: 0.036, a: 1}
+    - _MoonDirection: {r: -0.6222441, g: 0.7226061, b: 0.30108595, a: 0}
+    - _MoonGlow: {r: 0.15999997, g: 0.19999996, b: 0.26999995, a: 1}
+    - _NearRidge: {r: 0.008, g: 0.01, b: 0.014, a: 1}
+    - _SkyHorizon: {r: 0.049999982, g: 0.064999975, b: 0.089999996, a: 1}
+    - _SkyTop: {r: 0.012, g: 0.016, b: 0.026, a: 1}
+    - _Tint: {r: 0.75, g: 0.8, b: 0.85, a: 1}
+    - _TownLights: {r: 1.4, g: 0.95, b: 0.54999995, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
