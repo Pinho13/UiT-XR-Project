@@ -4,14 +4,21 @@ using UnityEngine;
 namespace UiTEscapeRoom.Game
 {
     /// <summary>
-    /// Keeps the exit blocked until every board in front of it has been smashed.
+    /// Keeps the exit blocked until the barricade in front of it is smashed: every plank snapped and the
+    /// brick wall broken through.
     /// </summary>
     public class ExitGate : MonoBehaviour
     {
-        [SerializeField, Tooltip("Boards that must all be broken to open the exit.")]
+        [SerializeField, Tooltip("Planks nailed across the barricade; all must be snapped.")]
+        BreakablePlank[] m_Planks;
+
+        [SerializeField, Tooltip("Brick wall that must be broken through.")]
+        BrickWall m_Wall;
+
+        [SerializeField, Tooltip("Older single-hit boards, if any; all must be broken.")]
         Breakable[] m_Boards;
 
-        [SerializeField, Tooltip("Invisible collider that stops the player leaving while the exit is boarded up.")]
+        [SerializeField, Tooltip("Invisible collider that stops the player leaving while the exit is blocked.")]
         Collider m_Blocker;
 
         bool m_Open;
@@ -23,11 +30,22 @@ namespace UiTEscapeRoom.Game
             if (m_Open)
                 return;
 
-            foreach (var board in m_Boards)
+            if (m_Planks != null)
             {
-                if (board != null && !board.isBroken)
-                    return;
+                foreach (var plank in m_Planks)
+                    if (plank != null && !plank.isBroken)
+                        return;
             }
+
+            if (m_Boards != null)
+            {
+                foreach (var board in m_Boards)
+                    if (board != null && !board.isBroken)
+                        return;
+            }
+
+            if (m_Wall != null && !m_Wall.isOpen)
+                return;
 
             m_Open = true;
             if (m_Blocker != null)
