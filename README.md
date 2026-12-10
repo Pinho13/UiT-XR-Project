@@ -12,6 +12,36 @@ People say this is when Hans walks the halls. He's a German soldier from the old
 
 Find a way out before morning.
 
+## Gameplay
+
+**Start room.** Read the welcome note and the "Before you start" board, then turn on the flashlight.
+
+![Start room: welcome note and flashlight](images/gameplay/01-tutorial.gif)
+
+**Classroom.** Wake up in the dark, then turn on the computers to find the digits of the door code.
+
+![Classroom: turning on the computers](images/gameplay/02-classroom-computers.gif)
+
+**Door code.** Enter the code on the keypad to unlock the classroom door.
+
+![Entering the door code on the keypad](images/gameplay/03-door-code.gif)
+
+**Hallway.** Search the dark corridor, pick up a Narvik fact card and survive a scare.
+
+![Hallway: fact card and a scare](images/gameplay/04-hallway.gif)
+
+**Down to the entrance.** Take the stairs down and find the janitor's note about the hammer.
+
+![Stairs and the janitor's note](images/gameplay/05-stairs-and-note.gif)
+
+**The hammer.** Collect the three parts and put them together on the table.
+
+![Collecting and assembling the hammer](images/gameplay/06-hammer.gif)
+
+**Escape.** Smash the planks and the brick wall, then step outside under the northern lights.
+
+![Breaking through the wall and escaping](images/gameplay/07-escape.gif)
+
 ## How to play
 
 1. **Start room.** Try the controls on the "Before you start" board and pick your settings on the wall panel. Then pick up the headset on the desk to begin.
